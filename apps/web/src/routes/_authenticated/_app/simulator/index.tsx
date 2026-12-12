@@ -47,6 +47,8 @@ import * as React from 'react'
 import { toast } from 'sonner'
 
 import { SectionBoundary } from '~/lib/components/PageChrome'
+import { takePendingPattern } from '~/lib/life/handoff'
+import { GRID_SIZES, RULES, gridSizeOf, readSimulatorSettings } from '~/lib/life/simulatorSettings'
 
 import { type CanvasTool, LifeCanvas, type LifeCanvasHandle } from './-components/LifeCanvas'
 import { PatternLibrary } from './-components/PatternLibrary'
@@ -55,27 +57,15 @@ import { BUILTIN_PATTERNS } from './-components/builtinPatterns'
 import { describeBehaviour } from './-components/describeBehaviour'
 import { LifeSession, SPEED_MAX, SPEED_MIN, loadEngine } from './-components/lifeSession'
 
-const RULES = [
-  { rule: 'B3/S23', name: 'Conway' },
-  { rule: 'B36/S23', name: 'HighLife' },
-  { rule: 'B2/S', name: 'Seeds' },
-  { rule: 'B3678/S34678', name: 'Day & Night' },
-  { rule: 'B3/S012345678', name: 'Life without death' },
-]
-
-const GRID_SIZES = [
-  { id: '80x50', width: 80, height: 50 },
-  { id: '160x100', width: 160, height: 100 },
-  { id: '320x200', width: 320, height: 200 },
-  { id: '640x400', width: 640, height: 400 },
-]
-const DEFAULT_SIZE = GRID_SIZES[1] as (typeof GRID_SIZES)[number]
-
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
 
-/** Creates the session once the WASM engine has loaded (browser only) and frees it on unmount. */
+/**
+ * Creates the session once the WASM engine has loaded (browser only) and frees it on unmount.
+ * It starts from the simulator settings, with the pattern another page or a share link sent,
+ * or else the glider gun.
+ */
 function useLifeSession() {
   const [session, setSession] = React.useState<LifeSession | null>(null)
   const [error, setError] = React.useState<string | null>(null)
@@ -86,9 +76,28 @@ function useLifeSession() {
     loadEngine()
       .then((engine) => {
         if (cancelled) return
-        created = new LifeSession(engine, DEFAULT_SIZE.width, DEFAULT_SIZE.height)
-        const glider = BUILTIN_PATTERNS.find((p) => p.id === 'gosper-glider-gun')
-        if (glider) created.loadRle(glider.rle)
+        const settings = readSimulatorSettings()
+        const size = gridSizeOf(settings)
+        created = new LifeSession(engine, size.width, size.height)
+        created.setWrap(settings.wrap)
+        created.setSpeed(settings.speed)
+        try {
+          created.setRule(settings.rule)
+        } catch {
+          // A rule saved by an older version: keep Conway's.
+        }
+        const pending = takePendingPattern()
+        if (pending) {
+          try {
+            created.loadRle(pending.rle, { id: pending.id, name: pending.name })
+            if (pending.rule) created.setRule(pending.rule)
+          } catch (e) {
+            toast.error(`That pattern could not be read: ${errorMessage(e)}`)
+          }
+        } else if (settings.startWithPattern) {
+          const gun = BUILTIN_PATTERNS.find((p) => p.id === 'gosper-glider-gun')
+          if (gun) created.loadRle(gun.rle)
+        }
         setSession(created)
       })
       .catch((e: unknown) => {
@@ -217,6 +226,22 @@ function Simulator({ session }: { session: LifeSession }) {
       toast.error(`Could not copy: ${errorMessage(e)}`)
     }
   }
+
+  // A share link opened while the simulator is already showing.
+  React.useEffect(() => {
+    const onHash = () => {
+      const pending = takePendingPattern()
+      if (!pending) return
+      try {
+        session.loadRle(pending.rle, { id: pending.id, name: pending.name })
+        if (pending.rule) session.setRule(pending.rule)
+      } catch (e) {
+        toast.error(`That pattern could not be read: ${errorMessage(e)}`)
+      }
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [session])
 
   React.useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

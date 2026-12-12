@@ -18,6 +18,8 @@ interface View {
 }
 
 interface Colors {
+  /** Lines between cells when zoomed in; off in the simulator settings. */
+  gridLines: boolean
   board: string
   grid: string
   outline: string
@@ -45,8 +47,9 @@ function resolveColor(css: string): [number, number, number, number] {
 function readColors(el: Element): Colors {
   const style = getComputedStyle(el)
   const v = (name: string) => style.getPropertyValue(name).trim()
-  const [r, g, b] = resolveColor(v('--foreground') || '#111')
+  const [r, g, b] = resolveColor(v('--life-cell') || v('--foreground') || '#111')
   return {
+    gridLines: document.documentElement.dataset.gridLines !== 'off',
     board: v('--background') || '#fff',
     grid: v('--border') || '#ddd',
     outline: v('--border') || '#ddd',
@@ -149,7 +152,7 @@ export function LifeCanvas({
     ctx.imageSmoothingEnabled = false
     ctx.drawImage(off.canvas, view.x, view.y, bw, bh)
 
-    if (view.cell >= GRID_LINES_FROM) {
+    if (colors.gridLines && view.cell >= GRID_LINES_FROM) {
       ctx.strokeStyle = colors.grid
       ctx.lineWidth = 1 / dpr
       ctx.beginPath()
@@ -240,7 +243,7 @@ export function LifeCanvas({
     })
   }, [session, requestDraw, fit])
 
-  // Pick up theme changes (light/dark) by re-reading the CSS colours.
+  // Pick up theme and cell-colour changes by re-reading the CSS colours.
   React.useEffect(() => {
     const observer = new MutationObserver(() => {
       colorsRef.current = null
@@ -248,12 +251,19 @@ export function LifeCanvas({
     })
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class', 'style', 'data-theme'],
+      attributeFilter: ['class', 'style', 'data-theme', 'data-grid-lines'],
     })
     return () => observer.disconnect()
   }, [requestDraw])
 
-  React.useEffect(() => () => cancelAnimationFrame(frameRef.current), [])
+  React.useEffect(
+    () => () => {
+      cancelAnimationFrame(frameRef.current)
+      // Strict mode remounts: a cancelled frame must not block the next request.
+      frameRef.current = 0
+    },
+    [],
+  )
 
   // Wheel zoom around the pointer. Registered by hand so it can preventDefault (React's is passive).
   React.useEffect(() => {

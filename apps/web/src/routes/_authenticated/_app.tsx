@@ -1,25 +1,49 @@
+import { AppLayout, type NavUserUser } from '@conways-game-of-life/ui'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Outlet, createFileRoute, useLocation } from '@tanstack/react-router'
-import { AppLayout, type NavUserUser } from '@conways-game-of-life/ui'
-import { ClipboardListIcon, DatabaseIcon, Grid3x3Icon, SettingsIcon } from 'lucide-react'
+import {
+  ActivityIcon,
+  ArrowLeftRightIcon,
+  BookOpenIcon,
+  ClipboardListIcon,
+  DatabaseIcon,
+  FlaskConicalIcon,
+  FolderHeartIcon,
+  Grid3x3Icon,
+  SettingsIcon,
+  TrophyIcon,
+} from 'lucide-react'
+import * as React from 'react'
 import { toast } from 'sonner'
 
 import { AssistantBar } from '~/lib/assistant/AssistantBar'
 import { AssistantProvider } from '~/lib/assistant/AssistantProvider'
 import { logoutFn } from '~/lib/auth/server'
 import { GlobalSearch } from '~/lib/components/GlobalSearch'
+import { applySimulatorSettings } from '~/lib/life/simulatorSettings'
 import { usePreferencesSync } from '~/lib/preferences'
 
 const NAV = [
   { title: 'Simulator', url: '/simulator', icon: Grid3x3Icon, matchPrefix: true },
+  { title: 'Pattern library', url: '/library', icon: BookOpenIcon, matchPrefix: true },
+  { title: 'My patterns', url: '/my-patterns', icon: FolderHeartIcon, matchPrefix: true },
+  {
+    title: 'Import and export',
+    url: '/import-export',
+    icon: ArrowLeftRightIcon,
+    matchPrefix: true,
+  },
+  { title: 'Analysis', url: '/analysis', icon: ActivityIcon, matchPrefix: true },
+  { title: 'Rule lab', url: '/rule-lab', icon: FlaskConicalIcon, matchPrefix: true },
+  { title: 'Challenges', url: '/challenges', icon: TrophyIcon, matchPrefix: true },
   { title: 'Activity logs', url: '/activity-logs', icon: ClipboardListIcon, matchPrefix: true },
 ]
 
 const NAV_SECONDARY = [{ title: 'Settings', url: '/settings', icon: SettingsIcon }]
 
 function headerTitle(pathname: string): string {
-  if (pathname.startsWith('/simulator')) return 'Simulator'
-  if (pathname.startsWith('/activity-logs')) return 'Activity logs'
+  const page = NAV.find((n) => pathname === n.url || pathname.startsWith(`${n.url}/`))
+  if (page) return page.title
   if (pathname.startsWith('/settings')) return 'Settings'
   return 'Home'
 }
@@ -29,6 +53,7 @@ const Layout = () => {
   const queryClient = useQueryClient()
   const location = useLocation()
   usePreferencesSync()
+  React.useEffect(() => applySimulatorSettings(), [])
 
   const logOutMutation = useMutation({
     mutationFn: logoutFn,

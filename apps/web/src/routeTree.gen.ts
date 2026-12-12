@@ -24,8 +24,15 @@ import { Route as AuthLoginIndexRouteImport } from './routes/auth/login/index'
 import { Route as AuthenticatedAppSettingsRouteRouteImport } from './routes/_authenticated/_app/settings/route'
 import { Route as AuthenticatedAppSimulatorIndexRouteImport } from './routes/_authenticated/_app/simulator/index'
 import { Route as AuthenticatedAppSettingsIndexRouteImport } from './routes/_authenticated/_app/settings/index'
+import { Route as AuthenticatedAppRuleLabIndexRouteImport } from './routes/_authenticated/_app/rule-lab/index'
+import { Route as AuthenticatedAppMyPatternsIndexRouteImport } from './routes/_authenticated/_app/my-patterns/index'
+import { Route as AuthenticatedAppLibraryIndexRouteImport } from './routes/_authenticated/_app/library/index'
+import { Route as AuthenticatedAppImportExportIndexRouteImport } from './routes/_authenticated/_app/import-export/index'
 import { Route as AuthenticatedAppHomeIndexRouteImport } from './routes/_authenticated/_app/home/index'
+import { Route as AuthenticatedAppChallengesIndexRouteImport } from './routes/_authenticated/_app/challenges/index'
+import { Route as AuthenticatedAppAnalysisIndexRouteImport } from './routes/_authenticated/_app/analysis/index'
 import { Route as AuthenticatedAppActivityLogsIndexRouteImport } from './routes/_authenticated/_app/activity-logs/index'
+import { Route as AuthenticatedAppSettingsSimulatorIndexRouteImport } from './routes/_authenticated/_app/settings/simulator/index'
 import { Route as AuthenticatedAppSettingsAccountIndexRouteImport } from './routes/_authenticated/_app/settings/account/index'
 
 const SiteRoute = SiteRouteImport.update({
@@ -103,10 +110,46 @@ const AuthenticatedAppSettingsIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedAppSettingsRouteRoute,
   } as any)
+const AuthenticatedAppRuleLabIndexRoute =
+  AuthenticatedAppRuleLabIndexRouteImport.update({
+    id: '/rule-lab/',
+    path: '/rule-lab/',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppMyPatternsIndexRoute =
+  AuthenticatedAppMyPatternsIndexRouteImport.update({
+    id: '/my-patterns/',
+    path: '/my-patterns/',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppLibraryIndexRoute =
+  AuthenticatedAppLibraryIndexRouteImport.update({
+    id: '/library/',
+    path: '/library/',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppImportExportIndexRoute =
+  AuthenticatedAppImportExportIndexRouteImport.update({
+    id: '/import-export/',
+    path: '/import-export/',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppHomeIndexRoute =
   AuthenticatedAppHomeIndexRouteImport.update({
     id: '/home/',
     path: '/home/',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppChallengesIndexRoute =
+  AuthenticatedAppChallengesIndexRouteImport.update({
+    id: '/challenges/',
+    path: '/challenges/',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppAnalysisIndexRoute =
+  AuthenticatedAppAnalysisIndexRouteImport.update({
+    id: '/analysis/',
+    path: '/analysis/',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
 const AuthenticatedAppActivityLogsIndexRoute =
@@ -114,6 +157,12 @@ const AuthenticatedAppActivityLogsIndexRoute =
     id: '/activity-logs/',
     path: '/activity-logs/',
     getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppSettingsSimulatorIndexRoute =
+  AuthenticatedAppSettingsSimulatorIndexRouteImport.update({
+    id: '/simulator/',
+    path: '/simulator/',
+    getParentRoute: () => AuthenticatedAppSettingsRouteRoute,
   } as any)
 const AuthenticatedAppSettingsAccountIndexRoute =
   AuthenticatedAppSettingsAccountIndexRouteImport.update({
@@ -134,10 +183,17 @@ export interface FileRoutesByFullPath {
   '/auth/login/': typeof AuthLoginIndexRoute
   '/auth/register/': typeof AuthRegisterIndexRoute
   '/activity-logs/': typeof AuthenticatedAppActivityLogsIndexRoute
+  '/analysis/': typeof AuthenticatedAppAnalysisIndexRoute
+  '/challenges/': typeof AuthenticatedAppChallengesIndexRoute
   '/home/': typeof AuthenticatedAppHomeIndexRoute
+  '/import-export/': typeof AuthenticatedAppImportExportIndexRoute
+  '/library/': typeof AuthenticatedAppLibraryIndexRoute
+  '/my-patterns/': typeof AuthenticatedAppMyPatternsIndexRoute
+  '/rule-lab/': typeof AuthenticatedAppRuleLabIndexRoute
   '/settings/': typeof AuthenticatedAppSettingsIndexRoute
   '/simulator/': typeof AuthenticatedAppSimulatorIndexRoute
   '/settings/account/': typeof AuthenticatedAppSettingsAccountIndexRoute
+  '/settings/simulator/': typeof AuthenticatedAppSettingsSimulatorIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
@@ -150,10 +206,17 @@ export interface FileRoutesByTo {
   '/auth/login': typeof AuthLoginIndexRoute
   '/auth/register': typeof AuthRegisterIndexRoute
   '/activity-logs': typeof AuthenticatedAppActivityLogsIndexRoute
+  '/analysis': typeof AuthenticatedAppAnalysisIndexRoute
+  '/challenges': typeof AuthenticatedAppChallengesIndexRoute
   '/home': typeof AuthenticatedAppHomeIndexRoute
+  '/import-export': typeof AuthenticatedAppImportExportIndexRoute
+  '/library': typeof AuthenticatedAppLibraryIndexRoute
+  '/my-patterns': typeof AuthenticatedAppMyPatternsIndexRoute
+  '/rule-lab': typeof AuthenticatedAppRuleLabIndexRoute
   '/settings': typeof AuthenticatedAppSettingsIndexRoute
   '/simulator': typeof AuthenticatedAppSimulatorIndexRoute
   '/settings/account': typeof AuthenticatedAppSettingsAccountIndexRoute
+  '/settings/simulator': typeof AuthenticatedAppSettingsSimulatorIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -171,10 +234,17 @@ export interface FileRoutesById {
   '/auth/login/': typeof AuthLoginIndexRoute
   '/auth/register/': typeof AuthRegisterIndexRoute
   '/_authenticated/_app/activity-logs/': typeof AuthenticatedAppActivityLogsIndexRoute
+  '/_authenticated/_app/analysis/': typeof AuthenticatedAppAnalysisIndexRoute
+  '/_authenticated/_app/challenges/': typeof AuthenticatedAppChallengesIndexRoute
   '/_authenticated/_app/home/': typeof AuthenticatedAppHomeIndexRoute
+  '/_authenticated/_app/import-export/': typeof AuthenticatedAppImportExportIndexRoute
+  '/_authenticated/_app/library/': typeof AuthenticatedAppLibraryIndexRoute
+  '/_authenticated/_app/my-patterns/': typeof AuthenticatedAppMyPatternsIndexRoute
+  '/_authenticated/_app/rule-lab/': typeof AuthenticatedAppRuleLabIndexRoute
   '/_authenticated/_app/settings/': typeof AuthenticatedAppSettingsIndexRoute
   '/_authenticated/_app/simulator/': typeof AuthenticatedAppSimulatorIndexRoute
   '/_authenticated/_app/settings/account/': typeof AuthenticatedAppSettingsAccountIndexRoute
+  '/_authenticated/_app/settings/simulator/': typeof AuthenticatedAppSettingsSimulatorIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -190,10 +260,17 @@ export interface FileRouteTypes {
     | '/auth/login/'
     | '/auth/register/'
     | '/activity-logs/'
+    | '/analysis/'
+    | '/challenges/'
     | '/home/'
+    | '/import-export/'
+    | '/library/'
+    | '/my-patterns/'
+    | '/rule-lab/'
     | '/settings/'
     | '/simulator/'
     | '/settings/account/'
+    | '/settings/simulator/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -206,10 +283,17 @@ export interface FileRouteTypes {
     | '/auth/login'
     | '/auth/register'
     | '/activity-logs'
+    | '/analysis'
+    | '/challenges'
     | '/home'
+    | '/import-export'
+    | '/library'
+    | '/my-patterns'
+    | '/rule-lab'
     | '/settings'
     | '/simulator'
     | '/settings/account'
+    | '/settings/simulator'
   id:
     | '__root__'
     | '/_authenticated'
@@ -226,10 +310,17 @@ export interface FileRouteTypes {
     | '/auth/login/'
     | '/auth/register/'
     | '/_authenticated/_app/activity-logs/'
+    | '/_authenticated/_app/analysis/'
+    | '/_authenticated/_app/challenges/'
     | '/_authenticated/_app/home/'
+    | '/_authenticated/_app/import-export/'
+    | '/_authenticated/_app/library/'
+    | '/_authenticated/_app/my-patterns/'
+    | '/_authenticated/_app/rule-lab/'
     | '/_authenticated/_app/settings/'
     | '/_authenticated/_app/simulator/'
     | '/_authenticated/_app/settings/account/'
+    | '/_authenticated/_app/settings/simulator/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -347,11 +438,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppSettingsIndexRouteImport
       parentRoute: typeof AuthenticatedAppSettingsRouteRoute
     }
+    '/_authenticated/_app/rule-lab/': {
+      id: '/_authenticated/_app/rule-lab/'
+      path: '/rule-lab'
+      fullPath: '/rule-lab/'
+      preLoaderRoute: typeof AuthenticatedAppRuleLabIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/my-patterns/': {
+      id: '/_authenticated/_app/my-patterns/'
+      path: '/my-patterns'
+      fullPath: '/my-patterns/'
+      preLoaderRoute: typeof AuthenticatedAppMyPatternsIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/library/': {
+      id: '/_authenticated/_app/library/'
+      path: '/library'
+      fullPath: '/library/'
+      preLoaderRoute: typeof AuthenticatedAppLibraryIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/import-export/': {
+      id: '/_authenticated/_app/import-export/'
+      path: '/import-export'
+      fullPath: '/import-export/'
+      preLoaderRoute: typeof AuthenticatedAppImportExportIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/_app/home/': {
       id: '/_authenticated/_app/home/'
       path: '/home'
       fullPath: '/home/'
       preLoaderRoute: typeof AuthenticatedAppHomeIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/challenges/': {
+      id: '/_authenticated/_app/challenges/'
+      path: '/challenges'
+      fullPath: '/challenges/'
+      preLoaderRoute: typeof AuthenticatedAppChallengesIndexRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/analysis/': {
+      id: '/_authenticated/_app/analysis/'
+      path: '/analysis'
+      fullPath: '/analysis/'
+      preLoaderRoute: typeof AuthenticatedAppAnalysisIndexRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
     '/_authenticated/_app/activity-logs/': {
@@ -360,6 +493,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/activity-logs/'
       preLoaderRoute: typeof AuthenticatedAppActivityLogsIndexRouteImport
       parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/_app/settings/simulator/': {
+      id: '/_authenticated/_app/settings/simulator/'
+      path: '/simulator'
+      fullPath: '/settings/simulator/'
+      preLoaderRoute: typeof AuthenticatedAppSettingsSimulatorIndexRouteImport
+      parentRoute: typeof AuthenticatedAppSettingsRouteRoute
     }
     '/_authenticated/_app/settings/account/': {
       id: '/_authenticated/_app/settings/account/'
@@ -374,6 +514,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedAppSettingsRouteRouteChildren {
   AuthenticatedAppSettingsIndexRoute: typeof AuthenticatedAppSettingsIndexRoute
   AuthenticatedAppSettingsAccountIndexRoute: typeof AuthenticatedAppSettingsAccountIndexRoute
+  AuthenticatedAppSettingsSimulatorIndexRoute: typeof AuthenticatedAppSettingsSimulatorIndexRoute
 }
 
 const AuthenticatedAppSettingsRouteRouteChildren: AuthenticatedAppSettingsRouteRouteChildren =
@@ -381,6 +522,8 @@ const AuthenticatedAppSettingsRouteRouteChildren: AuthenticatedAppSettingsRouteR
     AuthenticatedAppSettingsIndexRoute: AuthenticatedAppSettingsIndexRoute,
     AuthenticatedAppSettingsAccountIndexRoute:
       AuthenticatedAppSettingsAccountIndexRoute,
+    AuthenticatedAppSettingsSimulatorIndexRoute:
+      AuthenticatedAppSettingsSimulatorIndexRoute,
   }
 
 const AuthenticatedAppSettingsRouteRouteWithChildren =
@@ -391,7 +534,13 @@ const AuthenticatedAppSettingsRouteRouteWithChildren =
 interface AuthenticatedAppRouteChildren {
   AuthenticatedAppSettingsRouteRoute: typeof AuthenticatedAppSettingsRouteRouteWithChildren
   AuthenticatedAppActivityLogsIndexRoute: typeof AuthenticatedAppActivityLogsIndexRoute
+  AuthenticatedAppAnalysisIndexRoute: typeof AuthenticatedAppAnalysisIndexRoute
+  AuthenticatedAppChallengesIndexRoute: typeof AuthenticatedAppChallengesIndexRoute
   AuthenticatedAppHomeIndexRoute: typeof AuthenticatedAppHomeIndexRoute
+  AuthenticatedAppImportExportIndexRoute: typeof AuthenticatedAppImportExportIndexRoute
+  AuthenticatedAppLibraryIndexRoute: typeof AuthenticatedAppLibraryIndexRoute
+  AuthenticatedAppMyPatternsIndexRoute: typeof AuthenticatedAppMyPatternsIndexRoute
+  AuthenticatedAppRuleLabIndexRoute: typeof AuthenticatedAppRuleLabIndexRoute
   AuthenticatedAppSimulatorIndexRoute: typeof AuthenticatedAppSimulatorIndexRoute
 }
 
@@ -400,7 +549,14 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
     AuthenticatedAppSettingsRouteRouteWithChildren,
   AuthenticatedAppActivityLogsIndexRoute:
     AuthenticatedAppActivityLogsIndexRoute,
+  AuthenticatedAppAnalysisIndexRoute: AuthenticatedAppAnalysisIndexRoute,
+  AuthenticatedAppChallengesIndexRoute: AuthenticatedAppChallengesIndexRoute,
   AuthenticatedAppHomeIndexRoute: AuthenticatedAppHomeIndexRoute,
+  AuthenticatedAppImportExportIndexRoute:
+    AuthenticatedAppImportExportIndexRoute,
+  AuthenticatedAppLibraryIndexRoute: AuthenticatedAppLibraryIndexRoute,
+  AuthenticatedAppMyPatternsIndexRoute: AuthenticatedAppMyPatternsIndexRoute,
+  AuthenticatedAppRuleLabIndexRoute: AuthenticatedAppRuleLabIndexRoute,
   AuthenticatedAppSimulatorIndexRoute: AuthenticatedAppSimulatorIndexRoute,
 }
 

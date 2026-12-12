@@ -13,11 +13,17 @@ import {
 } from '@conways-game-of-life/ui'
 import { useNavigate } from '@tanstack/react-router'
 import {
+  ActivityIcon,
+  ArrowLeftRightIcon,
+  BookOpenIcon,
   ClipboardListIcon,
+  FlaskConicalIcon,
+  FolderHeartIcon,
   Grid3x3Icon,
   type LucideIcon,
   SearchIcon,
   SlidersHorizontalIcon,
+  TrophyIcon,
   UserIcon,
 } from 'lucide-react'
 import * as React from 'react'
@@ -27,8 +33,15 @@ import { type AppPath, PAGES, rankMatch } from '~/lib/search/model'
 /** The icon each page wears in the sidebar or the settings list. */
 const PAGE_ICON: Record<AppPath, LucideIcon> = {
   '/simulator': Grid3x3Icon,
+  '/library': BookOpenIcon,
+  '/my-patterns': FolderHeartIcon,
+  '/import-export': ArrowLeftRightIcon,
+  '/analysis': ActivityIcon,
+  '/rule-lab': FlaskConicalIcon,
+  '/challenges': TrophyIcon,
   '/activity-logs': ClipboardListIcon,
   '/settings': SlidersHorizontalIcon,
+  '/settings/simulator': Grid3x3Icon,
   '/settings/account': UserIcon,
 }
 

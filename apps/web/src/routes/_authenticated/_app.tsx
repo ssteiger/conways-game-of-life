@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Outlet, createFileRoute, useLocation } from '@tanstack/react-router'
-import { AppLayout, type NavUserUser } from '@vibe-coding-boilerplate/ui'
+import { AppLayout, type NavUserUser } from '@conways-game-of-life/ui'
 import { ClipboardListIcon, DatabaseIcon, Grid3x3Icon, SettingsIcon } from 'lucide-react'
 import { toast } from 'sonner'
 

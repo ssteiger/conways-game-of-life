@@ -1,4 +1,4 @@
-import { Skeleton } from '@vibe-coding-boilerplate/ui'
+import { Skeleton } from '@conways-game-of-life/ui'
 
 /** A page still on its way, once it has taken longer than the router's pending delay. */
 export function DefaultPending() {

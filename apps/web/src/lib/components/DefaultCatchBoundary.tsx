@@ -5,7 +5,7 @@ import {
   useMatch,
   useRouter,
 } from '@tanstack/react-router'
-import { Button } from '@vibe-coding-boilerplate/ui'
+import { Button } from '@conways-game-of-life/ui'
 import { TriangleAlertIcon } from 'lucide-react'
 
 /**

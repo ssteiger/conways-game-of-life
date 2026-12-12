@@ -1,5 +1,5 @@
 {
-	"name": "@vibe-coding-boilerplate/biome-config",
+	"name": "@conways-game-of-life/biome-config",
 	"version": "0.1.0",
 	"private": true,
 	"files": ["biome.json"]

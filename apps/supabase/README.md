@@ -1,4 +1,4 @@
-# Vibe Coding Boilerplate
+# Conway's Game of Life
 
 ## Start local supabase server
 

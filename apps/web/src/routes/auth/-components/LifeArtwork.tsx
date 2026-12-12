@@ -38,7 +38,7 @@ export function LifeArtwork({ caption }: { caption: { title: string; text: strin
 
     let cancelled = false
     let frame = 0
-    let universe: import('@vibe-coding-boilerplate/life-engine').Universe | null = null
+    let universe: import('@conways-game-of-life/life-engine').Universe | null = null
     let memory: WebAssembly.Memory | null = null
     let cols = 0
     let rows = 0

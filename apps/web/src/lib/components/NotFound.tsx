@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { Button } from '@vibe-coding-boilerplate/ui'
+import { Button } from '@conways-game-of-life/ui'
 
 export function NotFound() {
   return (

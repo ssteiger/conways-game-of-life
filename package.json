@@ -1,6 +1,6 @@
 {
-	"name": "vibe-coding-boilerplate",
-	"description": "A starting point for vibe coding projects",
+	"name": "conways-game-of-life",
+	"description": "Explore and manage Conway's Game of Life: a Rust/WebAssembly engine, a simulator and a pattern library",
 	"version": "0.1.0",
 	"authors": ["Sören Steiger <ssteiger@users.noreply.github.com>"],
 	"private": true,
@@ -8,7 +8,7 @@
 	"workspaces": ["apps/*", "packages/*"],
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/ssteiger/vibe-coding-boilerplate"
+		"url": "https://github.com/ssteiger/conways-game-of-life"
 	},
 	"scripts": {
 		"build": "turbo run build",
@@ -16,8 +16,8 @@
 		"dev:db": "cd apps/supabase && npx supabase start",
 		"db:migrate": "cd apps/supabase && npx supabase migration up --local",
 		"db:reset": "cd apps/supabase && npx supabase db reset",
-		"dev:my-app": "turbo run dev --filter=@vibe-coding-boilerplate/my-app",
-		"dev:web": "turbo run dev --filter=@vibe-coding-boilerplate/web",
+		"dev:my-app": "turbo run dev --filter=@conways-game-of-life/my-app",
+		"dev:web": "turbo run dev --filter=@conways-game-of-life/web",
 		"typecheck": "turbo run typecheck",
 		"lint": "turbo run biome:check",
 		"format": "turbo run biome:format",

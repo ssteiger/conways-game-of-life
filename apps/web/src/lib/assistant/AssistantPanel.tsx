@@ -8,7 +8,7 @@ import {
   SheetTitle,
   Skeleton,
   Textarea,
-} from '@vibe-coding-boilerplate/ui'
+} from '@conways-game-of-life/ui'
 import {
   ArrowUpIcon,
   CornerDownRightIcon,

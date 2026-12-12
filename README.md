@@ -1,148 +1,61 @@
-# Vibe Coding Boilerplate
+# Conway's Game of Life
 
-> **This project:** a Conway's Game of Life explorer built on the boilerplate. The
-> simulator lives at `/simulator` in `apps/web`, the Rust engine (compiled to
-> WebAssembly) in `apps/life-engine`, and saved patterns in the `patterns` table.
-> See [PRODUCT.md](PRODUCT.md) for what it is for, and
-> [apps/life-engine/README.md](apps/life-engine/README.md) for the engine.
+A web app for exploring and managing [Conway's Game of Life](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life). Draw or load a pattern, run it, step and rewind through its generations, and see what it is doing. Save your experiments next to a shared library of classic patterns.
 
-A starting point for projects where you want to **write a feature top-to-bottom in one file** - the SQL query, the server function that runs it, and the React component that consumes it - without losing end-to-end type safety.
+The simulation engine is Rust compiled to WebAssembly and runs entirely in the browser. Patterns and accounts live in Supabase.
 
-The opinionated bet: small full-stack features are easier to read, change, and let an LLM iterate on when they're colocated. The tools below were picked so that "one file owns one screen" stays viable as the project grows.
+## Features
+
+- **Simulator** (`/simulator`): a canvas grid you can draw on, zoom and pan. Play, pause, step forward and back, up to 120 generations per second.
+- **Rewind:** a timeline slider, or click the population chart, to jump to any recent generation. Editing while rewound starts a new branch from that point.
+- **Behaviour detection:** spots still lifes, oscillators and their period, spaceships with speed and direction (for example "c/4 diagonal ↘"), and patterns that die out.
+- **Rules and grids:** Conway (B3/S23), HighLife, Seeds, Day & Night and Life without death; four grid sizes; wrapping or solid edges.
+- **Pattern library:** 15 classics (glider, spaceships, pulsar, pentadecathlon, Gosper glider gun, methuselahs, still lifes), plus your own saved patterns with names, kinds and notes.
+- **RLE import and export**, the format [LifeWiki](https://conwaylife.com/wiki/) and Golly use, so you can paste patterns in and copy yours out.
+- **Live sign-in artwork:** the login and sign-up screens run a Game of Life soup on the same engine.
+
+Keyboard: Space plays and pauses, → steps forward, ← steps back, F fits the grid, D draws, H pans.
 
 ---
 
-## Why this stack
+## How it fits together
 
-| Concern | Choice | Why this one |
+| Part | Where | What it does |
 | --- | --- | --- |
-| Server + router + RSC-style data fetching | **TanStack Start** (Vinxi) | File-based routes, typed `Link`s, and `createServerFn(...).handler(...)` so a single `.tsx` file can hold both the server query and the component that renders it. |
-| DB access | **Drizzle ORM** (`postgres-js`) | Schema is hand-authored TypeScript → tables, columns, and query results are all typed end-to-end with zero codegen step. |
-| Database + auth | **Supabase** (CLI for local dev) | One container brings up Postgres, GoTrue auth, Storage, Realtime, and Studio. Auth is consumed through `@supabase/ssr` so it works inside server functions. |
-| Client state / caching | **TanStack Query** | Powers the `['user']` cache in `__root.tsx` and the auto-refreshing `['logs']` query in `activity-logs/`. |
-| UI | **shadcn/ui** + Tailwind v4 + lucide-react + sonner | Owned source code in `packages/ui` (imported as `@vibe-coding-boilerplate/ui`), no runtime UI dependency. |
-| Monorepo | **Bun workspaces** + **Turborepo** | Fast installs, cached typecheck/lint, parallel `dev`. |
-| Lint / format | **Biome** + **ESLint** | Biome is the fast default; ESLint adds React-specific plugins (react-compiler, eslint-react, query, router). |
+| Engine | [apps/life-engine](apps/life-engine) | Rust crate built with wasm-pack. Grid stepping for any B/S rule, RLE parse/encode, state and shape fingerprints, restore for rewinding. The web app imports the built package from `pkg/`. See its [README](apps/life-engine/README.md). |
+| Simulator page | [apps/web/src/routes/\_authenticated/\_app/simulator](apps/web/src/routes/_authenticated/_app/simulator) | `lifeSession.ts` wraps the engine (play loop, history, rewind keyframes, behaviour detection); `LifeCanvas.tsx` draws and edits; `PatternLibrary.tsx` and `patternsApi.ts` load and save patterns. |
+| Database | [apps/supabase/migrations](apps/supabase/migrations), [packages/db-drizzle/src/schema.ts](packages/db-drizzle/src/schema.ts) | The `patterns` table. Rows without an owner are the shared library (seeded by the migration); the rest belong to one user. Row level security mirrors that. |
+| Sign-in | [apps/web/src/routes/auth](apps/web/src/routes/auth) | Supabase magic link, one-time code and GitHub sign-in. |
 
-The two opinions that drive the rest of the design:
+[PRODUCT.md](PRODUCT.md) describes who the app is for and the principles behind it.
 
-1. **Drizzle, not generated Supabase types**, is the single source of truth for table shapes. We don't run `supabase gen types` - the Drizzle schema in [packages/db-drizzle/src/schema.ts](packages/db-drizzle/src/schema.ts) is authored by hand, and SQL migrations in `apps/supabase/migrations/` are kept in sync with it.
-2. **Server functions live next to the component that uses them.** TanStack Start's `createServerFn` runs on the server but is imported and called from client code with full type inference - see the activity-logs example below.
+### Stack
+
+TanStack Start (React 19, file routes, server functions) · Drizzle ORM on Postgres · Supabase (database and auth) · shadcn/ui with Tailwind v4 · Rust and wasm-bindgen · Bun workspaces and Turborepo · Biome and ESLint.
+
+Server functions live next to the components that use them, and the Drizzle schema is the source of truth for table types (no generated Supabase types).
 
 ---
 
 ## Repository layout
 
 ```text
-vibe-coding-boilerplate/
+conways-game-of-life/
 ├── apps/
-│   ├── web/         TanStack Start app (the "vibe" surface).
-│   │   └── src/
-│   │       ├── routes/     File routes; `-components/` folders are
-│   │       │               route-private.
-│   │       └── lib/
-│   │           ├── components/    App-wide components: PageChrome
-│   │           │                  (PageHeader, EmptyState, StatCard,
-│   │           │                  SectionBoundary), GlobalSearch,
-│   │           │                  error and loading pages.
-│   │           ├── assistant/     The header assistant (⌘J).
-│   │           ├── ai/            The optional language model client.
-│   │           ├── search/        The pages the header search (⌘K) finds.
-│   │           ├── auth/          Auth server functions.
-│   │           ├── styles/        app.css (fonts, type scale) and
-│   │           │                  typeset.css (long-form content).
-│   │           └── preferences.ts Theme, text size and motion, kept in
-│   │                              localStorage and applied before paint.
-│   ├── life-engine/ Rust Game of Life engine, built to WebAssembly
-│   │                with wasm-pack; the web app imports it from pkg/.
-│   ├── my-app/      Standalone tsx script. Demonstrates how to
-│   │                reuse the Drizzle package from a non-web
-│   │                entrypoint (e.g. background worker, cron).
-│   └── supabase/    Local Supabase config (ports, auth providers,
-│                    email templates) and SQL migrations.
+│   ├── life-engine/ Rust Game of Life engine, built to WebAssembly (pkg/).
+│   ├── web/         TanStack Start app: simulator, sign-in, settings.
+│   ├── my-app/      Standalone tsx script reusing the Drizzle package
+│   │                (example for workers or cron jobs).
+│   └── supabase/    Local Supabase config, email templates, migrations.
 ├── packages/
-│   ├── db-drizzle/      Drizzle schema, drizzle-kit config, and
-│   │                    the `postgres_db` client. Imported by both
-│   │                    apps as `@vibe-coding-boilerplate/db-drizzle`.
-│   ├── ui/              shadcn/ui components (one PascalCase file
-│   │                    each), the app layout, and theme.css.
-│   ├── tsconfig/        Shared `base.json` + `react.json` tsconfigs.
-│   │                    Apps extend these via relative path.
-│   └── biome-config/    Shared Biome rules. Apps extend via relative
-│                        path so all packages format identically.
-├── .claude/             The impeccable design skill and its agents.
-├── PRODUCT.md           The product brief the design skill reads.
+│   ├── db-drizzle/  Drizzle schema and the `postgres_db` client.
+│   ├── ui/          shadcn/ui components, the app layout, theme.css.
+│   ├── tsconfig/    Shared tsconfigs.
+│   └── biome-config/ Shared Biome rules.
+├── .claude/         The impeccable design skill and its agents.
+├── PRODUCT.md       Product brief.
 └── turbo.json, package.json, bun.lock
 ```
-
-### Design
-
-- **Theme:** [packages/ui/src/styles/theme.css](packages/ui/src/styles/theme.css) holds the palette: cool near-white and near-black greys with one indigo `--brand` accent for "you are here" places (the active page, checked controls, the caret). Hairline borders separate surfaces rather than shadows. Both themes are first-class.
-- **Type:** [apps/web/src/lib/styles/app.css](apps/web/src/lib/styles/app.css) self-hosts Inter (variable, with optical sizes) for the interface and Geist Mono for code, on a dense scale: 15px for reading, 13px for interface text.
-- **Preferences:** theme, text size and motion are set on Settings → General and applied to `<html>` before the first paint, so nothing flashes.
-- **Pages:** start a page with `PageHeader`, show empty data with `EmptyState`, and wrap a part that may fail in `SectionBoundary`, all from [PageChrome.tsx](apps/web/src/lib/components/PageChrome.tsx).
-
-The impeccable skill in `.claude/skills/impeccable` gives coding agents a design playbook (shape, critique, audit, polish, and more). It reads [PRODUCT.md](PRODUCT.md) first, so fill that in for your product. Its launcher downloads its binary on first run.
-
-### Optional language model
-
-The assistant in the header (⌘J) answers with a language model when one is configured in `apps/web/.env`; without one, it says how to turn it on.
-
-| Variable | Meaning |
-| --- | --- |
-| `AI_PROVIDER` | `openai`, `anthropic` or `cursor` |
-| `AI_API_KEY` | The provider's API key. For `cursor`, a key from cursor.com/dashboard → Integrations (`CURSOR_API_KEY` works too). |
-| `AI_MODEL` | Optional. Defaults to `gpt-4o-mini`, `claude-3-5-haiku-latest` or `composer-2.5`. |
-| `AI_BASE_URL` | Optional. An OpenAI-compatible local server such as Ollama (`http://127.0.0.1:11434/v1`) or LM Studio. |
-
-Tell it about your app in `appContext` in [apps/web/src/lib/assistant/server.ts](apps/web/src/lib/assistant/server.ts), and call `complete` from [apps/web/src/lib/ai/model.ts](apps/web/src/lib/ai/model.ts) anywhere else on the server that wants a model.
-
-### The "one-file feature" pattern
-
-Open [apps/web/src/routes/\_authenticated/\_app/activity-logs/index.tsx](apps/web/src/routes/_authenticated/_app/activity-logs/index.tsx) to see the whole pattern in ~85 lines. The same file contains:
-
-```tsx
-// 1. A server function that talks directly to Postgres via Drizzle.
-const fetchLogs = createServerFn({ method: 'GET' }).handler(async () => {
-  await requireSignedInUser()
-  return postgres_db
-    .select()
-    .from(schema.logs)
-    .orderBy(desc(schema.logs.created_at))
-    .limit(1000)
-})
-
-// 2. A React component that calls the server function via React Query.
-const LogsPage = () => {
-  const { data: logs } = useQuery({
-    queryKey: ['logs'],
-    queryFn: () => fetchLogs(),
-    refetchInterval: 10_000,
-  })
-  return <DataTable data={logs ?? []} columns={columns} />
-}
-
-// 3. The TanStack Router file-route binding.
-export const Route = createFileRoute('/_authenticated/_app/activity-logs/')({
-  component: LogsPage,
-})
-```
-
-`postgres_db` and `schema.logs` are inferred from the hand-written Drizzle schema, so the row type flows from Postgres column → Drizzle select → server fn return → `useQuery` → JSX without a single `as Foo` cast.
-
-### Authentication
-
-All auth server functions live in [apps/web/src/lib/auth/server.ts](apps/web/src/lib/auth/server.ts): `loginFn` (magic link), `verifyCodeFn` (OTP), `oauthFn` (GitHub), `logoutFn`, and `getCurrentUser`. The root route ([apps/web/src/routes/\_\_root.tsx](apps/web/src/routes/__root.tsx)) calls `getCurrentUser` once per navigation, caches it in React Query under `['user']` with a 30s stale window, and exposes `context.user` to every route. The `_authenticated` route segment ([apps/web/src/routes/\_authenticated.tsx](apps/web/src/routes/_authenticated.tsx)) redirects to `/auth/login` if `context.user` is null.
-
-Login / verify / logout mutations all invalidate `['user']` on success so a fresh session is picked up immediately.
-
-### Drizzle as source of truth
-
-- Edit [packages/db-drizzle/src/schema.ts](packages/db-drizzle/src/schema.ts) to add or change tables.
-- Write the matching SQL change in `apps/supabase/migrations/<timestamp>_<name>.sql` (Supabase applies it via `supabase migration up`).
-- Re-export anything you need in [packages/db-drizzle/src/types.ts](packages/db-drizzle/src/types.ts) (`InferSelectModel`, `InferInsertModel`).
-
-If you'd rather have drizzle-kit produce the SQL for you, run `npx drizzle-kit generate` from `packages/db-drizzle` after editing the schema; it'll write into `packages/db-drizzle/drizzle/`.
 
 ---
 
@@ -174,6 +87,8 @@ bun run dev
 4. `db:migrate` -- applies any new SQL migrations under `apps/supabase/migrations/`. No-op when nothing has changed.
 5. `turbo run dev --parallel` -- boots all workspace `dev` scripts (web + my-app).
 
+The migrations create the `patterns` table and seed the shared library, so the simulator's pattern panel fills in on first run.
+
 ### Day-to-day
 
 ```bash
@@ -197,12 +112,31 @@ Useful local URLs while `dev:db` is running:
 
 | Service | URL |
 | --- | --- |
-| Web app | <http://127.0.0.1:3000> |
+| Web app (opens the simulator after sign-in) | <http://127.0.0.1:3000> |
 | Supabase Studio (DB UI) | <http://127.0.0.1:54623/project/default> |
 | Supabase API | <http://127.0.0.1:54621> |
 | Inbucket (catches outgoing emails, including magic-link OTPs) | <http://127.0.0.1:54624> |
 
 > The Supabase ports are defined in [apps/supabase/config.toml](apps/supabase/config.toml) (`54621` API, `54622` DB, `54623` Studio, `54624` Inbucket). If you have an older local `.env` referencing `543xx` ports, refresh it from the corresponding `.env.example`.
+
+### Building the engine
+
+The compiled engine is checked in under `apps/life-engine/pkg/`, so the web app runs without a Rust toolchain. After changing the Rust code, rebuild it:
+
+```bash
+rustup target add wasm32-unknown-unknown   # once
+cargo install wasm-pack                    # once
+cd apps/life-engine
+cargo test        # engine unit tests
+bun run build     # wasm-pack build into pkg/
+```
+
+### Tests
+
+```bash
+cd apps/life-engine && cargo test   # Rust engine
+cd apps/web && bun test             # simulator session: rewind, behaviour detection
+```
 
 ### Checks
 
@@ -216,12 +150,39 @@ ESLint also runs on `apps/web` if you call it directly (`cd apps/web && bunx esl
 
 ---
 
-## How to work in this repo
+## Working on the app
+
+### Design
+
+- **Theme:** [packages/ui/src/styles/theme.css](packages/ui/src/styles/theme.css) holds the palette: cool near-white and near-black greys with one indigo `--brand` accent for "you are here" places (the active page, checked controls, the caret). Hairline borders separate surfaces rather than shadows. Both themes are first-class.
+- **Type:** [apps/web/src/lib/styles/app.css](apps/web/src/lib/styles/app.css) self-hosts Inter (variable, with optical sizes) for the interface and Geist Mono for code, on a dense scale: 15px for reading, 13px for interface text.
+- **Preferences:** theme, text size and motion are set on Settings → General and applied to `<html>` before the first paint, so nothing flashes.
+- **Pages:** start a page with `PageHeader`, show empty data with `EmptyState`, and wrap a part that may fail in `SectionBoundary`, all from [PageChrome.tsx](apps/web/src/lib/components/PageChrome.tsx).
+
+The impeccable skill in `.claude/skills/impeccable` gives coding agents a design playbook (shape, critique, audit, polish, and more). It reads [PRODUCT.md](PRODUCT.md) first, so keep that up to date as the product changes. Its launcher downloads its binary on first run.
+
+### Authentication
+
+All auth server functions live in [apps/web/src/lib/auth/server.ts](apps/web/src/lib/auth/server.ts): `loginFn` (magic link), `verifyCodeFn` (OTP), `oauthFn` (GitHub), `logoutFn`, and `getCurrentUser`. The root route ([apps/web/src/routes/\_\_root.tsx](apps/web/src/routes/__root.tsx)) calls `getCurrentUser` once per navigation, caches it in React Query under `['user']` with a 30s stale window, and exposes `context.user` to every route. The `_authenticated` route segment ([apps/web/src/routes/\_authenticated.tsx](apps/web/src/routes/_authenticated.tsx)) redirects to `/auth/login` if `context.user` is null.
+
+Login / verify / logout mutations all invalidate `['user']` on success so a fresh session is picked up immediately.
+
+### Drizzle as source of truth
+
+- Edit [packages/db-drizzle/src/schema.ts](packages/db-drizzle/src/schema.ts) to add or change tables.
+- Write the matching SQL change in `apps/supabase/migrations/<timestamp>_<name>.sql` (Supabase applies it via `supabase migration up`).
+- Re-export anything you need in [packages/db-drizzle/src/types.ts](packages/db-drizzle/src/types.ts) (`InferSelectModel`, `InferInsertModel`).
+
+If you'd rather have drizzle-kit produce the SQL for you, run `npx drizzle-kit generate` from `packages/db-drizzle` after editing the schema; it'll write into `packages/db-drizzle/drizzle/`.
+
+---
+
+## Recipes
 
 ### Adding a screen + query
 
 1. Create the file route under `apps/web/src/routes/...` (TanStack Router file conventions: `index.tsx`, `_authenticated.tsx` for layout segments, `-components/` for route-private components).
-2. In the same file, define a `createServerFn({ method: 'GET' }).handler(async () => …)` that calls `requireSignedInUser()` and then uses `postgres_db` + `schema.*` from `@vibe-coding-boilerplate/db-drizzle`.
+2. In the same file, define a `createServerFn({ method: 'GET' }).handler(async () => …)` that calls `requireSignedInUser()` and then uses `postgres_db` + `schema.*` from `@conways-game-of-life/db-drizzle`.
 3. Call it from `useQuery` (or `useMutation` for writes). Errors thrown server-side surface in React Query's `error`.
 4. Add the page to the sidebar in [\_app.tsx](apps/web/src/routes/_authenticated/_app.tsx) and to `PAGES` in [lib/search/model.ts](apps/web/src/lib/search/model.ts) so the header search finds it.
 
@@ -257,7 +218,7 @@ Supabase's `{{ .Token }}` and `{{ .ConfirmationURL }}` placeholders pass through
 
 ### Adding a new app or package
 
-1. Create the folder under `apps/` or `packages/` with a `package.json` named `@vibe-coding-boilerplate/<name>` and `"private": true`.
+1. Create the folder under `apps/` or `packages/` with a `package.json` named `@conways-game-of-life/<name>` and `"private": true`.
 2. `extends` the shared configs:
 
    ```jsonc
@@ -291,6 +252,7 @@ logout ──► logoutFn ──► invalidate ['user'] ──► redirect to /a
 - [drizzle-orm](https://orm.drizzle.team) · [postgres-js](https://github.com/porsager/postgres)
 - [supabase](https://supabase.com) (DB + auth via `@supabase/ssr`)
 - [shadcn/ui](https://ui.shadcn.com/docs/components) · [tailwindcss v4](https://tailwindcss.com) · [lucide icons](https://lucide.dev) · [sonner](https://sonner.emilkowal.ski/)
+- [rust](https://www.rust-lang.org) · [wasm-bindgen](https://rustwasm.github.io/wasm-bindgen/) · [wasm-pack](https://rustwasm.github.io/wasm-pack/)
 - [biome](https://biomejs.dev) · [eslint](https://eslint.org) · [turborepo](https://turbo.build) · [bun](https://bun.sh)
 
 ## License

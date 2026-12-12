@@ -1,4 +1,4 @@
-import { postgres_db, schema } from '@vibe-coding-boilerplate/db-drizzle'
+import { postgres_db, schema } from '@conways-game-of-life/db-drizzle'
 
 /**
  * Logger utility for inserting log messages into the database

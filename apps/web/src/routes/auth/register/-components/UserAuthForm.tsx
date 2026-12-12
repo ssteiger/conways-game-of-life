@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from '@tanstack/react-router'
-import { Button, Input, Label, cn } from '@vibe-coding-boilerplate/ui'
+import { Button, Input, Label, cn } from '@conways-game-of-life/ui'
 import { ArrowRight, Github, LoaderCircle } from 'lucide-react'
 import * as React from 'react'
 import { toast } from 'sonner'

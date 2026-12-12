@@ -3,7 +3,7 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@vibe-coding-boilerplate/db-drizzle": ["../../packages/db-drizzle/src/index.ts"]
+      "@conways-game-of-life/db-drizzle": ["../../packages/db-drizzle/src/index.ts"]
     }
   },
   "include": ["src/**/*.ts"],

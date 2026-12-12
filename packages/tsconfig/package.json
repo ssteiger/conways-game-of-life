@@ -1,5 +1,5 @@
 {
-	"name": "@vibe-coding-boilerplate/tsconfig",
+	"name": "@conways-game-of-life/tsconfig",
 	"version": "0.1.0",
 	"private": true,
 	"files": ["base.json", "react.json"]

@@ -15,7 +15,7 @@ import {
   FormLabel,
   FormMessage,
   Input,
-} from '@vibe-coding-boilerplate/ui'
+} from '@conways-game-of-life/ui'
 import { verifyCodeFn } from '~/lib/auth/server'
 
 const formSchema = z.object({

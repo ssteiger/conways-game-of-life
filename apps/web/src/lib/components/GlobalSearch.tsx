@@ -11,7 +11,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from '@vibe-coding-boilerplate/ui'
+} from '@conways-game-of-life/ui'
 import {
   ClipboardListIcon,
   Grid3x3Icon,

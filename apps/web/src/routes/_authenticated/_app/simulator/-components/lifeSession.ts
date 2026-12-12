@@ -9,9 +9,9 @@
  * restores the nearest earlier copy and steps forward. Any edit at generation g
  * forgets everything after g and starts a new branch from there.
  */
-import type { Universe } from '@vibe-coding-boilerplate/life-engine'
+import type { Universe } from '@conways-game-of-life/life-engine'
 
-type EngineModule = typeof import('@vibe-coding-boilerplate/life-engine')
+type EngineModule = typeof import('@conways-game-of-life/life-engine')
 
 interface Engine {
   mod: EngineModule
@@ -24,8 +24,8 @@ let enginePromise: Promise<Engine> | null = null
 export function loadEngine(): Promise<Engine> {
   enginePromise ??= (async () => {
     const [mod, wasm] = await Promise.all([
-      import('@vibe-coding-boilerplate/life-engine'),
-      import('@vibe-coding-boilerplate/life-engine/life_engine_bg.wasm?url'),
+      import('@conways-game-of-life/life-engine'),
+      import('@conways-game-of-life/life-engine/life_engine_bg.wasm?url'),
     ])
     const output = await mod.default({ module_or_path: wasm.default })
     return { mod, memory: output.memory }

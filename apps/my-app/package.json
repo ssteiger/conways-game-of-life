@@ -1,5 +1,5 @@
 {
-  "name": "@vibe-coding-boilerplate/my-app",
+  "name": "@conways-game-of-life/my-app",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -13,15 +13,15 @@
     "biome:check-apply": "biome check --apply ."
   },
   "dependencies": {
-    "@vibe-coding-boilerplate/db-drizzle": "file:../../packages/db-drizzle",
+    "@conways-game-of-life/db-drizzle": "file:../../packages/db-drizzle",
     "drizzle-orm": "^0.41.0",
     "postgres": "^3.4.5"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
     "@types/node": "^20",
-    "@vibe-coding-boilerplate/biome-config": "*",
-    "@vibe-coding-boilerplate/tsconfig": "*",
+    "@conways-game-of-life/biome-config": "*",
+    "@conways-game-of-life/tsconfig": "*",
     "tsx": "^4.6.1",
     "typescript": "^5"
   }

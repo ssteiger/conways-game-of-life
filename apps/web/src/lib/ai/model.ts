@@ -66,7 +66,7 @@ async function cursorFolders(): Promise<{ workspace: string; store: string }> {
     import('node:os'),
     import('node:path'),
   ])
-  const root = path.join(os.tmpdir(), 'vibe-coding-boilerplate-model')
+  const root = path.join(os.tmpdir(), 'conways-game-of-life-model')
   const workspace = path.join(root, 'workspace')
   const store = path.join(root, 'agents')
   await Promise.all([mkdir(workspace, { recursive: true }), mkdir(store, { recursive: true })])

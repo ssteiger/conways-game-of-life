@@ -7,7 +7,7 @@
 @import "@fontsource-variable/geist-mono";
 
 @import "tailwindcss" source("../../");
-@import "@vibe-coding-boilerplate/ui/styles/theme.css";
+@import "@conways-game-of-life/ui/styles/theme.css";
 @import "./typeset.css";
 
 @source "../../../../../packages/ui/src";

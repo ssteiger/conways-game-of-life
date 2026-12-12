@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { cn } from '@vibe-coding-boilerplate/ui'
+import { cn } from '@conways-game-of-life/ui'
 import type { LucideIcon } from 'lucide-react'
 
 export interface SettingsNavItem {

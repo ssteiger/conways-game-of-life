@@ -1,5 +1,5 @@
 import { CatchBoundary } from '@tanstack/react-router'
-import { Alert, AlertDescription, AlertTitle, Button, cn } from '@vibe-coding-boilerplate/ui'
+import { Alert, AlertDescription, AlertTitle, Button, cn } from '@conways-game-of-life/ui'
 import { formatDistanceToNow } from 'date-fns'
 import { RefreshCwIcon, TriangleAlertIcon } from 'lucide-react'
 import * as React from 'react'

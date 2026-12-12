@@ -1,5 +1,5 @@
 {
-	"name": "@vibe-coding-boilerplate/db-drizzle",
+	"name": "@conways-game-of-life/db-drizzle",
 	"module": "src/index.ts",
 	"types": "src/index.ts",
 	"type": "module",

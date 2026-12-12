@@ -25,7 +25,7 @@ export interface SiteHeaderProps {
 }
 
 export function SiteHeader({
-  brand = 'Boilerplate',
+  brand = 'Game of Life',
   brandHref = '/',
   title,
   children,

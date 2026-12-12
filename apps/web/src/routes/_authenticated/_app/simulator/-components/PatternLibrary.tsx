@@ -29,7 +29,7 @@ import {
   TabsTrigger,
   Textarea,
   cn,
-} from '@vibe-coding-boilerplate/ui'
+} from '@conways-game-of-life/ui'
 import { SaveIcon, SearchIcon, Trash2Icon } from 'lucide-react'
 import * as React from 'react'
 import { toast } from 'sonner'

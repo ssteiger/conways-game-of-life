@@ -5,7 +5,7 @@
  * in the migration covers the Supabase API).
  */
 import { createServerFn } from '@tanstack/react-start'
-import { postgres_db, schema } from '@vibe-coding-boilerplate/db-drizzle'
+import { postgres_db, schema } from '@conways-game-of-life/db-drizzle'
 import { and, asc, eq, isNull, or, sql } from 'drizzle-orm'
 
 import { requireSignedInUser } from '~/lib/utils/supabase/server'

@@ -4,7 +4,7 @@
 //! all three are plain Rust. This file is the thin WebAssembly layer the web app talks to.
 //!
 //! ```ts
-//! import init, { Universe } from "@vibe-coding-boilerplate/life-engine";
+//! import init, { Universe } from "@conways-game-of-life/life-engine";
 //!
 //! const wasm = await init();
 //! const u = new Universe(128, 96);

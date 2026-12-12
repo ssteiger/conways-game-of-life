@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { AuthLayout } from '@vibe-coding-boilerplate/ui'
+import { AuthLayout } from '@conways-game-of-life/ui'
 
 import { AuthLogo } from '../-components/AuthLogo'
 import { LifeArtwork } from '../-components/LifeArtwork'

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import type { ColumnDef } from '@tanstack/react-table'
-import { postgres_db, schema } from '@vibe-coding-boilerplate/db-drizzle'
+import { postgres_db, schema } from '@conways-game-of-life/db-drizzle'
 import {
   Badge,
   DataTable,
@@ -20,7 +20,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
   cn,
-} from '@vibe-coding-boilerplate/ui'
+} from '@conways-game-of-life/ui'
 import { format, formatDistanceToNow } from 'date-fns'
 import { desc } from 'drizzle-orm'
 import { AlertTriangleIcon, CircleAlertIcon, InfoIcon, ScrollTextIcon } from 'lucide-react'

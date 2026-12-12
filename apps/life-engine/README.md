@@ -24,7 +24,7 @@ cargo install wasm-pack
 ## Using it from the web app
 
 ```ts
-import init, { Universe } from "@vibe-coding-boilerplate/life-engine";
+import init, { Universe } from "@conways-game-of-life/life-engine";
 
 const wasm = await init();
 const u = new Universe(128, 96);

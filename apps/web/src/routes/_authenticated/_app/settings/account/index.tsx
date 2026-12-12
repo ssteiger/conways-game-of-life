@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import { Button } from '@vibe-coding-boilerplate/ui'
+import { Button } from '@conways-game-of-life/ui'
 import { format } from 'date-fns'
 import { LogOutIcon } from 'lucide-react'
 import { toast } from 'sonner'

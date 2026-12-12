@@ -9,7 +9,7 @@ import {
   RadioGroup,
   RadioGroupItem,
   cn,
-} from '@vibe-coding-boilerplate/ui'
+} from '@conways-game-of-life/ui'
 import type * as React from 'react'
 
 export function SettingsSection({

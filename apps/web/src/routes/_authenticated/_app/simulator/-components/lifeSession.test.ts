@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-import * as mod from '@vibe-coding-boilerplate/life-engine'
+import * as mod from '@conways-game-of-life/life-engine'
 
 import { BUILTIN_PATTERNS } from './builtinPatterns'
 import { LifeSession } from './lifeSession'
@@ -11,7 +11,7 @@ let engine: { mod: typeof mod; memory: WebAssembly.Memory }
 
 beforeAll(async () => {
   const wasmPath = fileURLToPath(
-    import.meta.resolve('@vibe-coding-boilerplate/life-engine/life_engine_bg.wasm'),
+    import.meta.resolve('@conways-game-of-life/life-engine/life_engine_bg.wasm'),
   )
   const output = await mod.default({ module_or_path: readFileSync(wasmPath) })
   engine = { mod, memory: output.memory }

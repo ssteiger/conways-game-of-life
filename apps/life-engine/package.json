@@ -1,5 +1,5 @@
 {
-	"name": "@vibe-coding-boilerplate/life-engine",
+	"name": "@conways-game-of-life/life-engine",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",

@@ -28,7 +28,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from '@vibe-coding-boilerplate/ui'
+} from '@conways-game-of-life/ui'
 import {
   ClipboardCopyIcon,
   EraserIcon,

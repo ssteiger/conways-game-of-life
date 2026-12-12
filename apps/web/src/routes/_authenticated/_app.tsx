@@ -5,7 +5,6 @@ import {
   ActivityIcon,
   ArrowLeftRightIcon,
   BookOpenIcon,
-  ClipboardListIcon,
   DatabaseIcon,
   FlaskConicalIcon,
   FolderHeartIcon,
@@ -36,7 +35,6 @@ const NAV = [
   { title: 'Analysis', url: '/analysis', icon: ActivityIcon, matchPrefix: true },
   { title: 'Rule lab', url: '/rule-lab', icon: FlaskConicalIcon, matchPrefix: true },
   { title: 'Challenges', url: '/challenges', icon: TrophyIcon, matchPrefix: true },
-  { title: 'Activity logs', url: '/activity-logs', icon: ClipboardListIcon, matchPrefix: true },
 ]
 
 const NAV_SECONDARY = [{ title: 'Settings', url: '/settings', icon: SettingsIcon }]

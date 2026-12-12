@@ -26,7 +26,7 @@ import { getAssistantStatus } from './server'
 const EXAMPLES = [
   'What can I do in this app?',
   'How do I change the theme?',
-  'Where do I find the activity logs?',
+  'Where do I find my saved patterns?',
 ]
 
 export function AssistantPanel() {

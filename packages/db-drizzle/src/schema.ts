@@ -4,17 +4,10 @@ import {
   integer,
   pgPolicy,
   pgTable,
-  serial,
   text,
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core'
-
-export const logs = pgTable('logs', {
-  id: serial().primaryKey().notNull(),
-  created_at: timestamp({ withTimezone: true, mode: 'string' }).defaultNow(),
-  message: text().notNull(),
-})
 
 /**
  * Game of Life patterns. Rows with no `owner_id` are the shared library

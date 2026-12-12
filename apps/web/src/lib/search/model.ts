@@ -12,7 +12,6 @@ export type AppPath =
   | '/analysis'
   | '/rule-lab'
   | '/challenges'
-  | '/activity-logs'
   | '/settings'
   | '/settings/simulator'
   | '/settings/account'
@@ -68,12 +67,6 @@ export const PAGES: PageEntry[] = [
     title: 'Challenges',
     detail: 'Puzzles with progress tracking',
     keywords: 'puzzles goals learn oscillator spaceship methuselah progress',
-  },
-  {
-    to: '/activity-logs',
-    title: 'Activity logs',
-    detail: 'What the server and the worker wrote',
-    keywords: 'logs errors warnings info worker events',
   },
   {
     to: '/settings',

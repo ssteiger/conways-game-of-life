@@ -45,7 +45,7 @@ export function UserAuthFormLogin({ className, ...props }: UserAuthFormProps) {
     onSuccess: async () => {
       toast.success('Login successful')
       await queryClient.invalidateQueries({ queryKey: ['user'] })
-      router.navigate({ to: '/' })
+      router.navigate({ to: '/simulator' })
     },
     onError: (error) => {
       toast.error(`Verification failed: ${error.message}`)
@@ -59,7 +59,7 @@ export function UserAuthFormLogin({ className, ...props }: UserAuthFormProps) {
     onSuccess: async () => {
       toast.success('Login successful')
       await queryClient.invalidateQueries({ queryKey: ['user'] })
-      router.navigate({ to: '/' })
+      router.navigate({ to: '/simulator' })
     },
     onError: (error) => {
       toast.error(`GitHub login failed: ${error.message}`)

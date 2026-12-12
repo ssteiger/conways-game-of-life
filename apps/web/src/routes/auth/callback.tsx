@@ -37,6 +37,6 @@ export const Route = createFileRoute('/auth/callback')({
     // `['user']` query still holds `null` from the unauthenticated load.
     await context.queryClient.invalidateQueries({ queryKey: ['user'] })
 
-    throw redirect({ to: '/' })
+    throw redirect({ to: '/simulator' })
   },
 })

@@ -18,7 +18,7 @@ export function AuthLogo() {
         <rect x="9" y="16" width="6" height="6" rx="1" />
         <rect x="16" y="16" width="6" height="6" rx="1" />
       </svg>
-      <span className="text-base font-semibold">Game of Life</span>
+      <span className="text-base font-semibold whitespace-nowrap">Game of Life</span>
     </Link>
   )
 }

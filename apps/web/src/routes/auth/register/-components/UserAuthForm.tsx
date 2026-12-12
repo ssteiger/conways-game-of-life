@@ -45,7 +45,7 @@ export function UserAuthFormRegister({ className, ...props }: UserAuthFormProps)
     onSuccess: async () => {
       toast.success('Registration successful')
       await queryClient.invalidateQueries({ queryKey: ['user'] })
-      router.navigate({ to: '/' })
+      router.navigate({ to: '/simulator' })
     },
     onError: (error) => {
       toast.error(`Verification failed: ${error.message}`)

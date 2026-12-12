@@ -1,0 +1,21 @@
+{
+	"name": "@vibe-coding-boilerplate/life-engine",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "Rust Game of Life engine compiled to WebAssembly. The web app imports the built package from ./pkg.",
+	"main": "pkg/life_engine.js",
+	"types": "pkg/life_engine.d.ts",
+	"exports": {
+		".": {
+			"types": "./pkg/life_engine.d.ts",
+			"default": "./pkg/life_engine.js"
+		},
+		"./life_engine_bg.wasm": "./pkg/life_engine_bg.wasm"
+	},
+	"files": ["pkg"],
+	"scripts": {
+		"build": "wasm-pack build --release --target web --out-dir pkg && rm -f pkg/.gitignore",
+		"test": "cargo test"
+	}
+}

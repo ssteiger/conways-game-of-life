@@ -10,7 +10,7 @@ export const Route = createFileRoute('/_site/history')({
       {
         name: 'description',
         content:
-          "From von Neumann's self-copying machines and Conway's 1970 invention to the glider gun, Hashlife, Gemini and the first knightship.",
+          "From von Neumann's self-copying machines and Conway's invention to the glider gun, Hashlife, Gemini, the first knightship and the 2023 proof that every period exists.",
       },
     ],
   }),
@@ -37,7 +37,7 @@ function HistoryPage() {
           <Stat value="1970" label="Life first published" />
           <Stat value="$50" label="Conway’s prize for endless growth" />
           <Stat value="2" label="States per cell, down from von Neumann’s 29" />
-          <Stat value="2018" label="First knightship found" />
+          <Stat value="2023" label="Proof that every period exists" />
         </div>
       </PageHero>
 

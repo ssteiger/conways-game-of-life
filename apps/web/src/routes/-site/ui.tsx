@@ -291,7 +291,7 @@ export function Split({
   return (
     <section className={cn('py-20', className)}>
       <Container className="grid gap-8 md:grid-cols-[1fr_3fr]">
-        <Label className="md:pt-3">{label}</Label>
+        <Label className="self-start md:pt-3">{label}</Label>
         <div>{children}</div>
       </Container>
     </section>

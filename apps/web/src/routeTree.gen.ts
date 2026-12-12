@@ -13,9 +13,11 @@ import { Route as SiteRouteImport } from './routes/_site'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
+import { Route as SiteScienceRouteImport } from './routes/_site/science'
 import { Route as SiteRulesRouteImport } from './routes/_site/rules'
 import { Route as SitePatternsRouteImport } from './routes/_site/patterns'
 import { Route as SiteHistoryRouteImport } from './routes/_site/history'
+import { Route as SiteGlossaryRouteImport } from './routes/_site/glossary'
 import { Route as SiteFeaturesRouteImport } from './routes/_site/features'
 import { Route as SiteFaqRouteImport } from './routes/_site/faq'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/_app'
@@ -52,6 +54,11 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiteScienceRoute = SiteScienceRouteImport.update({
+  id: '/science',
+  path: '/science',
+  getParentRoute: () => SiteRoute,
+} as any)
 const SiteRulesRoute = SiteRulesRouteImport.update({
   id: '/rules',
   path: '/rules',
@@ -65,6 +72,11 @@ const SitePatternsRoute = SitePatternsRouteImport.update({
 const SiteHistoryRoute = SiteHistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteGlossaryRoute = SiteGlossaryRouteImport.update({
+  id: '/glossary',
+  path: '/glossary',
   getParentRoute: () => SiteRoute,
 } as any)
 const SiteFeaturesRoute = SiteFeaturesRouteImport.update({
@@ -168,9 +180,11 @@ export interface FileRoutesByFullPath {
   '/': typeof SiteIndexRoute
   '/faq': typeof SiteFaqRoute
   '/features': typeof SiteFeaturesRoute
+  '/glossary': typeof SiteGlossaryRoute
   '/history': typeof SiteHistoryRoute
   '/patterns': typeof SitePatternsRoute
   '/rules': typeof SiteRulesRoute
+  '/science': typeof SiteScienceRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/settings': typeof AuthenticatedAppSettingsRouteRouteWithChildren
   '/auth/login/': typeof AuthLoginIndexRoute
@@ -191,9 +205,11 @@ export interface FileRoutesByTo {
   '/': typeof SiteIndexRoute
   '/faq': typeof SiteFaqRoute
   '/features': typeof SiteFeaturesRoute
+  '/glossary': typeof SiteGlossaryRoute
   '/history': typeof SiteHistoryRoute
   '/patterns': typeof SitePatternsRoute
   '/rules': typeof SiteRulesRoute
+  '/science': typeof SiteScienceRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginIndexRoute
   '/auth/register': typeof AuthRegisterIndexRoute
@@ -216,9 +232,11 @@ export interface FileRoutesById {
   '/_authenticated/_app': typeof AuthenticatedAppRouteWithChildren
   '/_site/faq': typeof SiteFaqRoute
   '/_site/features': typeof SiteFeaturesRoute
+  '/_site/glossary': typeof SiteGlossaryRoute
   '/_site/history': typeof SiteHistoryRoute
   '/_site/patterns': typeof SitePatternsRoute
   '/_site/rules': typeof SiteRulesRoute
+  '/_site/science': typeof SiteScienceRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/_site/': typeof SiteIndexRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRouteRouteWithChildren
@@ -242,9 +260,11 @@ export interface FileRouteTypes {
     | '/'
     | '/faq'
     | '/features'
+    | '/glossary'
     | '/history'
     | '/patterns'
     | '/rules'
+    | '/science'
     | '/auth/callback'
     | '/settings'
     | '/auth/login/'
@@ -265,9 +285,11 @@ export interface FileRouteTypes {
     | '/'
     | '/faq'
     | '/features'
+    | '/glossary'
     | '/history'
     | '/patterns'
     | '/rules'
+    | '/science'
     | '/auth/callback'
     | '/auth/login'
     | '/auth/register'
@@ -289,9 +311,11 @@ export interface FileRouteTypes {
     | '/_authenticated/_app'
     | '/_site/faq'
     | '/_site/features'
+    | '/_site/glossary'
     | '/_site/history'
     | '/_site/patterns'
     | '/_site/rules'
+    | '/_site/science'
     | '/auth/callback'
     | '/_site/'
     | '/_authenticated/_app/settings'
@@ -348,6 +372,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_site/science': {
+      id: '/_site/science'
+      path: '/science'
+      fullPath: '/science'
+      preLoaderRoute: typeof SiteScienceRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/_site/rules': {
       id: '/_site/rules'
       path: '/rules'
@@ -367,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/history'
       fullPath: '/history'
       preLoaderRoute: typeof SiteHistoryRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/glossary': {
+      id: '/_site/glossary'
+      path: '/glossary'
+      fullPath: '/glossary'
+      preLoaderRoute: typeof SiteGlossaryRouteImport
       parentRoute: typeof SiteRoute
     }
     '/_site/features': {
@@ -555,18 +593,22 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 interface SiteRouteChildren {
   SiteFaqRoute: typeof SiteFaqRoute
   SiteFeaturesRoute: typeof SiteFeaturesRoute
+  SiteGlossaryRoute: typeof SiteGlossaryRoute
   SiteHistoryRoute: typeof SiteHistoryRoute
   SitePatternsRoute: typeof SitePatternsRoute
   SiteRulesRoute: typeof SiteRulesRoute
+  SiteScienceRoute: typeof SiteScienceRoute
   SiteIndexRoute: typeof SiteIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
   SiteFaqRoute: SiteFaqRoute,
   SiteFeaturesRoute: SiteFeaturesRoute,
+  SiteGlossaryRoute: SiteGlossaryRoute,
   SiteHistoryRoute: SiteHistoryRoute,
   SitePatternsRoute: SitePatternsRoute,
   SiteRulesRoute: SiteRulesRoute,
+  SiteScienceRoute: SiteScienceRoute,
   SiteIndexRoute: SiteIndexRoute,
 }
 

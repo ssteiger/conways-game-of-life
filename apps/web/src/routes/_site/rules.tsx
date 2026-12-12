@@ -179,8 +179,8 @@ function RulesPage() {
       <section className="border-t border-white/10 py-20">
         <Container>
           <Label>Rule variants</Label>
-          <Display className="mt-6 max-w-4xl">Same start, five different universes.</Display>
-          <div className="mt-12 grid border-t border-l border-white/20 sm:grid-cols-2 lg:grid-cols-5">
+          <Display className="mt-6 max-w-4xl">Change one number, get a different universe.</Display>
+          <div className="mt-12 grid border-t border-l border-white/20 sm:grid-cols-2 lg:grid-cols-4">
             {RULE_VARIANTS.map((v) => (
               <figure key={v.rule} className="border-r border-b border-white/20">
                 <LiveGrid

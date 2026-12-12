@@ -14,6 +14,8 @@ const NAV = [
   { to: '/rules', label: 'The rules' },
   { to: '/patterns', label: 'Patterns' },
   { to: '/history', label: 'History' },
+  { to: '/science', label: 'Science' },
+  { to: '/glossary', label: 'Glossary' },
   { to: '/features', label: 'The app' },
 ] as const
 
@@ -140,6 +142,8 @@ function SiteFooter() {
         { to: '/rules', label: 'The rules' },
         { to: '/patterns', label: 'Patterns' },
         { to: '/history', label: 'History' },
+        { to: '/science', label: 'Science' },
+        { to: '/glossary', label: 'Glossary' },
         { to: '/faq', label: 'FAQ' },
       ],
     },

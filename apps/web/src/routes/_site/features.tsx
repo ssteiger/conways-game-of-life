@@ -64,17 +64,37 @@ const FEATURES = [
   {
     title: 'Pattern library',
     tag: '15',
-    text: 'Classic spaceships, oscillators, a glider gun, methuselahs and still lifes, loaded in one click.',
+    text: 'Classic spaceships, oscillators, a glider gun, methuselahs and still lifes, with thumbnails and search. Open one to run it.',
   },
   {
-    title: 'Saved patterns',
+    title: 'My patterns',
     tag: 'Yours',
-    text: 'Save work in progress to your account, rename it, and pick it up later on any device.',
+    text: 'Everything you saved from the simulator or imported, in one place. Rename, sort by kind, and pick up where you left off on any device.',
   },
   {
-    title: 'RLE in and out',
-    tag: 'Open',
-    text: 'Paste patterns from LifeWiki or Golly, and copy yours back out in the same format.',
+    title: 'Import and export',
+    tag: 'RLE',
+    text: 'Bring patterns in from LifeWiki, Golly and other Life programs, and take yours out as RLE text or a PNG picture.',
+  },
+  {
+    title: 'Analysis',
+    tag: 'Off screen',
+    text: 'Run a pattern off screen and find out what it becomes: its population over time, and whether it ends as a still life, an oscillator or a spaceship.',
+  },
+  {
+    title: 'Rule lab',
+    tag: 'Side by side',
+    text: 'One starting pattern under several rules at once, so you can see exactly what changing a single number does.',
+  },
+  {
+    title: 'Challenges',
+    tag: 'Puzzles',
+    text: 'Small puzzles that teach how Life behaves: build a still life, make something blink, launch a ship, make a pattern vanish. Draw an answer and check it.',
+  },
+  {
+    title: 'Simulator settings',
+    tag: 'Defaults',
+    text: 'Choose the grid size, edges, rule and speed the simulator starts with each time it opens.',
   },
 ]
 

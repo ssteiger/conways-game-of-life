@@ -3,7 +3,8 @@ import { createFileRoute, getRouteApi } from '@tanstack/react-router'
 import { LiveGrid } from '../-site/LiveGrid'
 import { NeighbourhoodPlayground } from '../-site/NeighbourhoodPlayground'
 import { PopulationDemo } from '../-site/PopulationDemo'
-import { FAQ, HISTORY, PATTERN_SHOWS, patternShow } from '../-site/content'
+import { FAQ, HISTORY, SITE_SHOWS, patternShow } from '../-site/content'
+import { GLOSSARY } from '../-site/glossary'
 import {
   Container,
   CtaBox,
@@ -98,29 +99,43 @@ function HomePage() {
             index={2}
             title="Patterns"
             to="/patterns"
-            count={PATTERN_SHOWS.length}
-            detail="Still lifes, oscillators, spaceships, a gun and methuselahs, all running live."
+            count={SITE_SHOWS.length}
+            detail="Still lifes, oscillators, spaceships, a gun, methuselahs and patterns that grow forever, all running live."
           />
           <NumberedRow
             index={3}
             title="History"
             to="/history"
             count={HISTORY.length}
-            detail="From von Neumann’s self-copying machines to the knightship found in 2018."
+            detail="From von Neumann’s self-copying machines to the proof in 2023 that every period exists."
           />
           <NumberedRow
             index={4}
-            title="The app"
-            to="/features"
-            count={9}
-            detail="Draw, play, rewind, analyse and save, on a Rust engine compiled to WebAssembly."
+            title="The science"
+            to="/science"
+            count={8}
+            detail="The speed of light, computers built from gliders, questions with no answer and patterns with no past."
           />
           <NumberedRow
             index={5}
+            title="Glossary"
+            to="/glossary"
+            count={GLOSSARY.length}
+            detail="From ash to twins: the words Life enthusiasts use, in plain language."
+          />
+          <NumberedRow
+            index={6}
+            title="The app"
+            to="/features"
+            count={13}
+            detail="Draw, play, rewind, analyse, compare rules, solve challenges and save, on a Rust engine compiled to WebAssembly."
+          />
+          <NumberedRow
+            index={7}
             title="FAQ"
             to="/faq"
             count={FAQ.length}
-            detail="Short answers about Life, the app, accounts and patterns."
+            detail="Short answers about Life, the science, the app, accounts and patterns."
           />
         </Container>
       </section>

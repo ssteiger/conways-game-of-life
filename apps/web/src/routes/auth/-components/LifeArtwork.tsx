@@ -9,10 +9,10 @@ const SPEED = 10
 /** Start a fresh soup after this many generations, or sooner if it settles. */
 const MAX_GENERATIONS = 1200
 
-const BACKGROUND = 'oklch(0.16 0.02 270)'
+const BACKGROUND = 'oklch(0.165 0 0)'
 /** The background at low opacity, painted each frame so dying cells fade out. */
-const TRAIL = 'oklch(0.16 0.02 270 / 0.32)'
-const CELL_COLOR = 'oklch(0.72 0.17 279)'
+const TRAIL = 'oklch(0.165 0 0 / 0.32)'
+const CELL_COLOR = 'oklch(0.97 0 0)'
 
 function prefersReducedMotion(): boolean {
   const choice = document.documentElement.dataset.motion
@@ -140,14 +140,16 @@ export function LifeArtwork({ caption }: { caption: { title: string; text: strin
       ref={containerRef}
       className="absolute inset-0"
       style={{
-        background: `radial-gradient(at 20% 10%, oklch(0.3 0.12 279) 0%, transparent 60%), ${BACKGROUND}`,
+        background: BACKGROUND,
       }}
     >
       <canvas ref={canvasRef} aria-hidden className="absolute inset-0 block" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
       <div className="absolute inset-0 border-r border-white/10" />
       <div className="absolute right-12 bottom-12 left-12 space-y-2">
-        <p className="text-balance text-xl font-medium text-white">{caption.title}</p>
+        <p className="text-balance text-4xl leading-none font-medium tracking-[-0.05em] text-white">
+          {caption.title}
+        </p>
         <p className="text-sm text-white/75">{caption.text}</p>
       </div>
     </div>

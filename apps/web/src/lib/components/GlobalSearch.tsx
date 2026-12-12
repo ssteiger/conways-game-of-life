@@ -1,4 +1,3 @@
-import { useNavigate } from '@tanstack/react-router'
 import {
   Command,
   CommandEmpty,
@@ -12,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@conways-game-of-life/ui'
+import { useNavigate } from '@tanstack/react-router'
 import {
   ClipboardListIcon,
   Grid3x3Icon,
@@ -68,7 +68,7 @@ function Row({
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded border bg-muted px-1 font-sans text-[11px] font-medium text-muted-foreground">
+    <kbd className="inline-flex h-5 min-w-5 items-center justify-center rounded-none border bg-muted px-1 font-sans text-[11px] font-medium text-muted-foreground">
       {children}
     </kbd>
   )

@@ -31,7 +31,7 @@ export function PopulationDemo({ rle }: { rle: string }) {
     .join(' ')
 
   return (
-    <div className="overflow-hidden rounded-xl border bg-[oklch(0.16_0.02_270)] text-white">
+    <div className="overflow-hidden border border-white/20 bg-[oklch(0.165_0_0)] text-white">
       <LiveGrid
         rle={rle}
         cols={160}
@@ -55,7 +55,7 @@ export function PopulationDemo({ rle }: { rle: string }) {
           role="img"
           aria-label="Population over time"
         >
-          <path d={path} fill="none" stroke="oklch(0.72 0.17 279)" strokeWidth="1.5" />
+          <path d={path} fill="none" stroke="white" strokeWidth="1.5" />
         </svg>
       </div>
     </div>

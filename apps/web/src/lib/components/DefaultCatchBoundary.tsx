@@ -1,3 +1,4 @@
+import { Button } from '@conways-game-of-life/ui'
 import {
   type ErrorComponentProps,
   Link,
@@ -5,7 +6,6 @@ import {
   useMatch,
   useRouter,
 } from '@tanstack/react-router'
-import { Button } from '@conways-game-of-life/ui'
 import { TriangleAlertIcon } from 'lucide-react'
 
 /**
@@ -26,7 +26,7 @@ export function DefaultCatchBoundary({ error, reset }: Readonly<ErrorComponentPr
     <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-5 p-6">
       <div className="flex max-w-xl flex-col items-center gap-2 text-center">
         <TriangleAlertIcon className="size-6 text-destructive" />
-        <h1 className="text-xl font-medium">This page could not be shown</h1>
+        <h1 className="text-3xl font-medium tracking-[-0.04em]">This page could not be shown</h1>
         <p className="text-muted-foreground">
           {isRoot
             ? 'The app hit an error before it could start.'

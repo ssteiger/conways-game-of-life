@@ -83,7 +83,7 @@ function Inline({ text }: { text: string }) {
             <code
               // biome-ignore lint/suspicious/noArrayIndexKey: see above
               key={i}
-              className="rounded border bg-muted/60 px-1 py-px font-mono text-[0.85em]"
+              className="rounded-none border bg-muted/60 px-1 py-px font-mono text-[0.85em]"
             >
               {piece.slice(1, -1)}
             </code>

@@ -31,7 +31,7 @@ export function NeighbourhoodPlayground() {
     setCells((prev) => prev.map((alive, j) => (j === i ? !alive : alive)))
 
   return (
-    <div className="bg-card flex flex-col gap-6 rounded-xl border p-6 sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-8 border border-white/20 p-8 sm:flex-row sm:items-center">
       <div className="flex items-center gap-5">
         <fieldset className="grid grid-cols-3 gap-1.5" aria-label="Neighbourhood">
           {cells.map((alive, i) => (
@@ -43,35 +43,33 @@ export function NeighbourhoodPlayground() {
               aria-label={`${i === 4 ? 'Centre cell' : `Neighbour ${i < 4 ? i + 1 : i}`}, ${alive ? 'alive' : 'empty'}`}
               onClick={() => toggle(i)}
               className={cn(
-                'size-11 rounded-md border transition-colors',
-                i === 4 && 'ring-brand/60 ring-2 ring-offset-2 ring-offset-[var(--card)]',
-                alive ? 'bg-brand border-brand' : 'bg-muted hover:bg-accent',
+                'size-14 border transition-colors',
+                i === 4 && 'ring-white ring-2 ring-offset-2 ring-offset-[oklch(0.165_0_0)]',
+                alive ? 'bg-white border-white' : 'border-white/15 bg-white/5 hover:bg-white/20',
               )}
             />
           ))}
         </fieldset>
-        <span aria-hidden className="text-muted-foreground text-xl">
+        <span aria-hidden className="text-white/70 text-xl">
           →
         </span>
         <div
           aria-hidden
           className={cn(
-            'size-11 rounded-md border transition-colors',
-            result.next ? 'bg-brand border-brand' : 'bg-muted',
+            'size-14 border transition-colors',
+            result.next ? 'bg-white border-white' : 'border-white/15 bg-white/5',
           )}
         />
       </div>
       <div className="space-y-1.5" aria-live="polite">
-        <p className="text-muted-foreground text-sm">
+        <p className="text-white/70 text-sm">
           Centre is {centre ? 'alive' : 'empty'}, with{' '}
-          <span className="text-foreground font-medium tabular-nums">{neighbours}</span> live{' '}
+          <span className="text-white font-medium tabular-nums">{neighbours}</span> live{' '}
           {neighbours === 1 ? 'neighbour' : 'neighbours'}
         </p>
-        <p className="text-lg font-medium">{result.rule}</p>
-        <p className="text-muted-foreground text-sm">{result.text}</p>
-        <p className="text-muted-foreground pt-1 text-sm">
-          Click any cell to change the neighbourhood.
-        </p>
+        <p className="text-3xl font-medium tracking-[-0.04em]">{result.rule}</p>
+        <p className="text-white/70 text-sm">{result.text}</p>
+        <p className="text-white/70 pt-1 text-sm">Click any cell to change the neighbourhood.</p>
       </div>
     </div>
   )

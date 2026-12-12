@@ -1,7 +1,3 @@
-import { useQuery } from '@tanstack/react-query'
-import { createFileRoute } from '@tanstack/react-router'
-import { createServerFn } from '@tanstack/react-start'
-import type { ColumnDef } from '@tanstack/react-table'
 import { postgres_db, schema } from '@conways-game-of-life/db-drizzle'
 import {
   Badge,
@@ -21,6 +17,10 @@ import {
   TooltipTrigger,
   cn,
 } from '@conways-game-of-life/ui'
+import { useQuery } from '@tanstack/react-query'
+import { createFileRoute } from '@tanstack/react-router'
+import { createServerFn } from '@tanstack/react-start'
+import type { ColumnDef } from '@tanstack/react-table'
 import { format, formatDistanceToNow } from 'date-fns'
 import { desc } from 'drizzle-orm'
 import { AlertTriangleIcon, CircleAlertIcon, InfoIcon, ScrollTextIcon } from 'lucide-react'
@@ -229,8 +229,8 @@ const LogsPage = () => {
           description={
             <>
               The newest 1,000 lines from{' '}
-              <code className="rounded bg-muted px-1 py-0.5 text-xs">public.logs</code>, refreshed
-              every {REFRESH_INTERVAL_MS / 1000} seconds.
+              <code className="rounded-none bg-muted px-1 py-0.5 text-xs">public.logs</code>,
+              refreshed every {REFRESH_INTERVAL_MS / 1000} seconds.
             </>
           }
           updatedAt={dataUpdatedAt || null}

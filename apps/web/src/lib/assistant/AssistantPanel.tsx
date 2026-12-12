@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query'
 import {
   Button,
   Sheet,
@@ -9,6 +8,7 @@ import {
   Skeleton,
   Textarea,
 } from '@conways-game-of-life/ui'
+import { useQuery } from '@tanstack/react-query'
 import {
   ArrowUpIcon,
   CornerDownRightIcon,
@@ -241,7 +241,7 @@ function NotConfigured() {
       <p className="font-medium">No language model is set up yet.</p>
       <p className="text-muted-foreground">
         Add these to{' '}
-        <code className="rounded border bg-muted/60 px-1 py-px font-mono text-xs">
+        <code className="rounded-none border bg-muted/60 px-1 py-px font-mono text-xs">
           apps/web/.env
         </code>{' '}
         and restart the web app.

@@ -1,4 +1,3 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -30,6 +29,7 @@ import {
   Textarea,
   cn,
 } from '@conways-game-of-life/ui'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { SaveIcon, SearchIcon, Trash2Icon } from 'lucide-react'
 import * as React from 'react'
 import { toast } from 'sonner'
@@ -108,7 +108,7 @@ function PatternThumb({ session, rle }: { session: LifeSession; rle: string }) {
     <canvas
       ref={ref}
       aria-hidden
-      className="size-9 shrink-0 rounded border bg-background text-foreground"
+      className="size-9 shrink-0 rounded-none border bg-background text-foreground"
       style={{ width: 36, height: 36 }}
     />
   )

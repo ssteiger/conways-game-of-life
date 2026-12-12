@@ -9,9 +9,15 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SiteRouteImport } from './routes/_site'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
+import { Route as SiteRulesRouteImport } from './routes/_site/rules'
+import { Route as SitePatternsRouteImport } from './routes/_site/patterns'
+import { Route as SiteHistoryRouteImport } from './routes/_site/history'
+import { Route as SiteFeaturesRouteImport } from './routes/_site/features'
+import { Route as SiteFaqRouteImport } from './routes/_site/faq'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated/_app'
 import { Route as AuthRegisterIndexRouteImport } from './routes/auth/register/index'
 import { Route as AuthLoginIndexRouteImport } from './routes/auth/login/index'
@@ -22,19 +28,48 @@ import { Route as AuthenticatedAppHomeIndexRouteImport } from './routes/_authent
 import { Route as AuthenticatedAppActivityLogsIndexRouteImport } from './routes/_authenticated/_app/activity-logs/index'
 import { Route as AuthenticatedAppSettingsAccountIndexRouteImport } from './routes/_authenticated/_app/settings/account/index'
 
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
+const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SiteRoute,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SiteRulesRoute = SiteRulesRouteImport.update({
+  id: '/rules',
+  path: '/rules',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePatternsRoute = SitePatternsRouteImport.update({
+  id: '/patterns',
+  path: '/patterns',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteHistoryRoute = SiteHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteFeaturesRoute = SiteFeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteFaqRoute = SiteFaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => SiteRoute,
 } as any)
 const AuthenticatedAppRoute = AuthenticatedAppRouteImport.update({
   id: '/_app',
@@ -88,7 +123,12 @@ const AuthenticatedAppSettingsAccountIndexRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof SiteIndexRoute
+  '/faq': typeof SiteFaqRoute
+  '/features': typeof SiteFeaturesRoute
+  '/history': typeof SiteHistoryRoute
+  '/patterns': typeof SitePatternsRoute
+  '/rules': typeof SiteRulesRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/settings': typeof AuthenticatedAppSettingsRouteRouteWithChildren
   '/auth/login/': typeof AuthLoginIndexRoute
@@ -100,7 +140,12 @@ export interface FileRoutesByFullPath {
   '/settings/account/': typeof AuthenticatedAppSettingsAccountIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof SiteIndexRoute
+  '/faq': typeof SiteFaqRoute
+  '/features': typeof SiteFeaturesRoute
+  '/history': typeof SiteHistoryRoute
+  '/patterns': typeof SitePatternsRoute
+  '/rules': typeof SiteRulesRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/auth/login': typeof AuthLoginIndexRoute
   '/auth/register': typeof AuthRegisterIndexRoute
@@ -112,10 +157,16 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/_site': typeof SiteRouteWithChildren
   '/_authenticated/_app': typeof AuthenticatedAppRouteWithChildren
+  '/_site/faq': typeof SiteFaqRoute
+  '/_site/features': typeof SiteFeaturesRoute
+  '/_site/history': typeof SiteHistoryRoute
+  '/_site/patterns': typeof SitePatternsRoute
+  '/_site/rules': typeof SiteRulesRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/_site/': typeof SiteIndexRoute
   '/_authenticated/_app/settings': typeof AuthenticatedAppSettingsRouteRouteWithChildren
   '/auth/login/': typeof AuthLoginIndexRoute
   '/auth/register/': typeof AuthRegisterIndexRoute
@@ -129,6 +180,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/faq'
+    | '/features'
+    | '/history'
+    | '/patterns'
+    | '/rules'
     | '/auth/callback'
     | '/settings'
     | '/auth/login/'
@@ -141,6 +197,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/faq'
+    | '/features'
+    | '/history'
+    | '/patterns'
+    | '/rules'
     | '/auth/callback'
     | '/auth/login'
     | '/auth/register'
@@ -151,10 +212,16 @@ export interface FileRouteTypes {
     | '/settings/account'
   id:
     | '__root__'
-    | '/'
     | '/_authenticated'
+    | '/_site'
     | '/_authenticated/_app'
+    | '/_site/faq'
+    | '/_site/features'
+    | '/_site/history'
+    | '/_site/patterns'
+    | '/_site/rules'
     | '/auth/callback'
+    | '/_site/'
     | '/_authenticated/_app/settings'
     | '/auth/login/'
     | '/auth/register/'
@@ -166,8 +233,8 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  SiteRoute: typeof SiteRouteWithChildren
   AuthCallbackRoute: typeof AuthCallbackRoute
   AuthLoginIndexRoute: typeof AuthLoginIndexRoute
   AuthRegisterIndexRoute: typeof AuthRegisterIndexRoute
@@ -175,6 +242,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -182,12 +256,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
+    '/_site/': {
+      id: '/_site/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
     }
     '/auth/callback': {
       id: '/auth/callback'
@@ -195,6 +269,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth/callback'
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_site/rules': {
+      id: '/_site/rules'
+      path: '/rules'
+      fullPath: '/rules'
+      preLoaderRoute: typeof SiteRulesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/patterns': {
+      id: '/_site/patterns'
+      path: '/patterns'
+      fullPath: '/patterns'
+      preLoaderRoute: typeof SitePatternsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/history': {
+      id: '/_site/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof SiteHistoryRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/features': {
+      id: '/_site/features'
+      path: '/features'
+      fullPath: '/features'
+      preLoaderRoute: typeof SiteFeaturesRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/faq': {
+      id: '/_site/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof SiteFaqRouteImport
+      parentRoute: typeof SiteRoute
     }
     '/_authenticated/_app': {
       id: '/_authenticated/_app'
@@ -310,9 +419,29 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
   AuthenticatedRouteChildren,
 )
 
+interface SiteRouteChildren {
+  SiteFaqRoute: typeof SiteFaqRoute
+  SiteFeaturesRoute: typeof SiteFeaturesRoute
+  SiteHistoryRoute: typeof SiteHistoryRoute
+  SitePatternsRoute: typeof SitePatternsRoute
+  SiteRulesRoute: typeof SiteRulesRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteFaqRoute: SiteFaqRoute,
+  SiteFeaturesRoute: SiteFeaturesRoute,
+  SiteHistoryRoute: SiteHistoryRoute,
+  SitePatternsRoute: SitePatternsRoute,
+  SiteRulesRoute: SiteRulesRoute,
+  SiteIndexRoute: SiteIndexRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  SiteRoute: SiteRouteWithChildren,
   AuthCallbackRoute: AuthCallbackRoute,
   AuthLoginIndexRoute: AuthLoginIndexRoute,
   AuthRegisterIndexRoute: AuthRegisterIndexRoute,

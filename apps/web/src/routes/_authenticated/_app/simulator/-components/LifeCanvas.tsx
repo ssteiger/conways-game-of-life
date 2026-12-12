@@ -357,7 +357,7 @@ export function LifeCanvas({
         onContextMenu={(event) => event.preventDefault()}
       />
       {hover ? (
-        <div className="pointer-events-none absolute bottom-2 left-2 rounded border bg-background/90 px-2 py-0.5 font-mono text-xs text-muted-foreground tabular-nums">
+        <div className="pointer-events-none absolute bottom-2 left-2 rounded-none border bg-background/90 px-2 py-0.5 font-mono text-xs text-muted-foreground tabular-nums">
           {hover.x}, {hover.y}
         </div>
       ) : null}

@@ -55,7 +55,7 @@ function Stat({
         data-slot="stat"
         className={cn(
           // Right and bottom hairlines; the strip's overflow clips the ones on its outer edges.
-          'flex flex-col justify-between gap-2 p-4 shadow-[1px_0_0_var(--color-border),0_1px_0_var(--color-border)]',
+          'flex flex-col justify-between gap-2 p-4',
           className,
         )}
         {...props}

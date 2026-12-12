@@ -1,4 +1,3 @@
-import { createFileRoute } from '@tanstack/react-router'
 import {
   Button,
   Dialog,
@@ -29,6 +28,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@conways-game-of-life/ui'
+import { createFileRoute } from '@tanstack/react-router'
 import {
   ClipboardCopyIcon,
   EraserIcon,
@@ -389,7 +389,7 @@ function Simulator({ session }: { session: LifeSession }) {
               tool={tool}
               className="absolute inset-0 overflow-hidden bg-muted/40"
             />
-            <div className="pointer-events-none absolute top-2 left-2 flex flex-wrap items-center gap-x-2 rounded border bg-background/90 px-2 py-0.5 text-xs tabular-nums">
+            <div className="pointer-events-none absolute top-2 left-2 flex flex-wrap items-center gap-x-2 rounded-none border bg-background/90 px-2 py-0.5 text-xs tabular-nums">
               <span>Gen {snap.generation.toLocaleString()}</span>
               <span className="text-muted-foreground">·</span>
               <span>{snap.population.toLocaleString()} cells</span>

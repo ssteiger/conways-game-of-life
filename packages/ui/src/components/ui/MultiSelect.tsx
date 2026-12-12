@@ -188,7 +188,7 @@ export const MultiSelect = React.forwardRef<HTMLButtonElement, MultiSelectProps>
                 <CommandItem key="all" onSelect={toggleAll} className="cursor-pointer">
                   <div
                     className={cn(
-                      'mr-2 flex h-4 w-4 items-center justify-center rounded border border-control bg-control/25',
+                      'mr-2 flex h-4 w-4 items-center justify-center rounded-none border border-control bg-control/25',
                       selectedValues.length === options.length
                         ? 'border-foreground bg-foreground text-background'
                         : '[&_svg]:invisible',
@@ -208,7 +208,7 @@ export const MultiSelect = React.forwardRef<HTMLButtonElement, MultiSelectProps>
                     >
                       <div
                         className={cn(
-                          'mr-2 flex h-4 w-4 items-center justify-center rounded border border-control bg-control/25',
+                          'mr-2 flex h-4 w-4 items-center justify-center rounded-none border border-control bg-control/25',
                           isSelected
                             ? 'border-foreground bg-foreground text-background'
                             : '[&_svg]:invisible',

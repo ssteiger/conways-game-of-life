@@ -14,7 +14,7 @@ export function AssistantBar() {
     >
       <SparklesIcon className="size-4 shrink-0" />
       <span className="hidden whitespace-nowrap lg:inline">Ask…</span>
-      <kbd className="hidden h-5 min-w-5 items-center justify-center rounded border bg-muted px-1 font-sans text-[11px] font-medium md:inline-flex">
+      <kbd className="hidden h-5 min-w-5 items-center justify-center rounded-none border bg-muted px-1 font-sans text-[11px] font-medium md:inline-flex">
         ⌘J
       </kbd>
     </button>

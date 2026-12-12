@@ -68,7 +68,9 @@ export function UserAuthVerificationCodeForm({ email, onBack }: UserAuthVerifica
     <div className="grid gap-6">
       <div className="grid gap-2">
         <div className="grid gap-1">
-          <h1 className="text-2xl font-medium">Verification Code</h1>
+          <h1 className="text-5xl leading-none font-medium tracking-[-0.055em]">
+            Verification Code
+          </h1>
           <p className="text-sm text-muted-foreground">
             Please enter the verification code sent to {email}
           </p>

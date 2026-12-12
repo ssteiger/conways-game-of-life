@@ -1,5 +1,5 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
 import { AuthLayout } from '@conways-game-of-life/ui'
+import { Link, createFileRoute } from '@tanstack/react-router'
 
 import { AuthLogo } from '../-components/AuthLogo'
 import { LifeArtwork } from '../-components/LifeArtwork'
@@ -39,7 +39,7 @@ const LoginPage = () => {
       }
     >
       <div className="mb-8 space-y-2">
-        <h1 className="text-2xl font-medium">Sign in</h1>
+        <h1 className="text-5xl leading-none font-medium tracking-[-0.055em]">Sign in</h1>
         <p className="text-muted-foreground text-sm">Welcome back. Enter your email to continue.</p>
       </div>
 

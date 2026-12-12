@@ -1,5 +1,5 @@
-import { CatchBoundary } from '@tanstack/react-router'
 import { Alert, AlertDescription, AlertTitle, Button, cn } from '@conways-game-of-life/ui'
+import { CatchBoundary } from '@tanstack/react-router'
 import { formatDistanceToNow } from 'date-fns'
 import { RefreshCwIcon, TriangleAlertIcon } from 'lucide-react'
 import * as React from 'react'
@@ -46,7 +46,9 @@ export function PageHeader({
       className={cn('flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between', className)}
     >
       <div className="max-w-3xl">
-        <h1 className="text-2xl font-medium">{title}</h1>
+        <h1 className="text-4xl leading-none font-medium tracking-[-0.05em] sm:text-5xl">
+          {title}
+        </h1>
         {description ? <p className="mt-2 text-base text-muted-foreground">{description}</p> : null}
       </div>
       <div className="flex items-center gap-3 text-sm text-muted-foreground">

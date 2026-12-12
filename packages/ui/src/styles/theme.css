@@ -3,89 +3,89 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Cool near-white (light) and near-black (dark) greys with one indigo accent.
- * Surfaces step apart only slightly (sidebar, page, card, popover) and hairline
- * borders do the separating. --brand marks the few "you are here" places: the
- * active page, the caret, checked controls. Secondary text stays at 4.5:1 or
- * better on its surfaces in both themes.
+ * Black and white, nothing else. Pure white or near-black surfaces, hairline
+ * borders doing the separating, square corners and no shadows: the same bold
+ * look as the public website. --brand is kept for the few "you are here"
+ * places, but it is simply the text colour now. Only --destructive keeps a
+ * colour, because an error should still read as an error.
  */
 :root {
-  --background: oklch(0.991 0.001 286);
-  --foreground: oklch(0.244 0.006 271);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.244 0.006 271);
+  --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.244 0.006 271);
-  --primary: oklch(0.244 0.006 271);
-  --primary-foreground: oklch(0.991 0.001 286);
-  --secondary: oklch(0.959 0.003 286);
-  --secondary-foreground: oklch(0.244 0.006 271);
-  --muted: oklch(0.967 0.001 286);
-  --muted-foreground: oklch(0.541 0.012 262);
-  --accent: oklch(0.944 0.004 286);
-  --accent-foreground: oklch(0.244 0.006 271);
-  --destructive: oklch(0.582 0.192 25);
-  --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.92 0.004 286);
-  --input: oklch(0.896 0.005 286);
-  --ring: oklch(0.567 0.159 275);
-  --chart-1: oklch(0.567 0.159 275);
-  --chart-2: oklch(0.6 0.12 230);
-  --chart-3: oklch(0.62 0.14 155);
-  --chart-4: oklch(0.72 0.15 70);
-  --chart-5: oklch(0.6 0.19 25);
-  --radius: 0.5rem;
-  --sidebar: oklch(0.976 0.001 286);
-  --sidebar-foreground: oklch(0.374 0.015 260);
-  --sidebar-primary: oklch(0.567 0.159 275);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.932 0.004 286);
-  --sidebar-accent-foreground: oklch(0.244 0.006 271);
-  --sidebar-border: oklch(0.92 0.004 286);
-  --sidebar-ring: oklch(0.567 0.159 275);
-  --frame: oklch(0.6 0.008 270);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.145 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.955 0 0);
+  --secondary-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.94 0 0);
+  --accent-foreground: oklch(0.145 0 0);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.86 0 0);
+  --input: oklch(0.78 0 0);
+  --ring: oklch(0.145 0 0);
+  --chart-1: oklch(0.145 0 0);
+  --chart-2: oklch(0.35 0 0);
+  --chart-3: oklch(0.5 0 0);
+  --chart-4: oklch(0.65 0 0);
+  --chart-5: oklch(0.8 0 0);
+  --radius: 0rem;
+  --sidebar: oklch(0.98 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.145 0 0);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.93 0 0);
+  --sidebar-accent-foreground: oklch(0.145 0 0);
+  --sidebar-border: oklch(0.86 0 0);
+  --sidebar-ring: oklch(0.145 0 0);
+  --frame: oklch(0.55 0 0);
   --frame-inner: oklch(1 0 0);
-  --highlight: oklch(0.853 0.058 281);
-  --brand: oklch(0.567 0.159 275);
+  --highlight: oklch(0.86 0 0);
+  --brand: oklch(0.145 0 0);
 }
 
 .dark {
-  --background: oklch(0.172 0.003 248);
-  --foreground: oklch(0.978 0.001 197);
-  --card: oklch(0.195 0.003 248);
-  --card-foreground: oklch(0.978 0.001 197);
-  --popover: oklch(0.228 0.006 286);
-  --popover-foreground: oklch(0.978 0.001 197);
-  --primary: oklch(0.925 0.002 264);
-  --primary-foreground: oklch(0.139 0.003 246);
-  --secondary: oklch(0.228 0.006 286);
-  --secondary-foreground: oklch(0.978 0.001 197);
-  --muted: oklch(0.215 0.005 264);
-  --muted-foreground: oklch(0.649 0.015 262);
-  --accent: oklch(0.245 0.006 280);
-  --accent-foreground: oklch(0.978 0.001 197);
-  --destructive: oklch(0.653 0.183 24);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.264 0.01 268);
-  --input: oklch(0.293 0.01 268);
-  --ring: oklch(0.65 0.19 279);
-  --chart-1: oklch(0.65 0.19 279);
-  --chart-2: oklch(0.72 0.12 230);
-  --chart-3: oklch(0.74 0.15 155);
-  --chart-4: oklch(0.8 0.14 75);
-  --chart-5: oklch(0.67 0.18 24);
-  --sidebar: oklch(0.139 0.003 246);
-  --sidebar-foreground: oklch(0.874 0.015 261);
-  --sidebar-primary: oklch(0.65 0.19 279);
-  --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.228 0.006 286);
-  --sidebar-accent-foreground: oklch(0.978 0.001 197);
-  --sidebar-border: oklch(0.228 0.006 286);
-  --sidebar-ring: oklch(0.65 0.19 279);
-  --frame: oklch(0.4 0.006 264);
-  --frame-inner: oklch(0.11 0.003 246);
-  --highlight: oklch(0.409 0.101 277);
-  --brand: oklch(0.65 0.19 279);
+  --background: oklch(0.165 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.165 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.2 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.145 0 0);
+  --secondary: oklch(0.235 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.215 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.255 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.65 0.19 25);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.32 0 0);
+  --input: oklch(0.38 0 0);
+  --ring: oklch(0.985 0 0);
+  --chart-1: oklch(0.985 0 0);
+  --chart-2: oklch(0.8 0 0);
+  --chart-3: oklch(0.65 0 0);
+  --chart-4: oklch(0.5 0 0);
+  --chart-5: oklch(0.38 0 0);
+  --sidebar: oklch(0.135 0 0);
+  --sidebar-foreground: oklch(0.9 0 0);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.145 0 0);
+  --sidebar-accent: oklch(0.235 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.26 0 0);
+  --sidebar-ring: oklch(0.985 0 0);
+  --frame: oklch(0.42 0 0);
+  --frame-inner: oklch(0.11 0 0);
+  --highlight: oklch(0.42 0 0);
+  --brand: oklch(0.985 0 0);
 }
 
 @theme inline {
@@ -113,10 +113,32 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: calc(var(--radius) - 1px);
+  /* Square corners everywhere; rounded-full (pills, switches, avatars) still works. */
+  --radius-xs: var(--radius);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 2px);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+  /* No shadows: hairline borders separate surfaces instead. Focus rings are unaffected. */
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 0 #0000;
+  --shadow-2xl: 0 0 #0000;
+  --inset-shadow-2xs: 0 0 #0000;
+  --inset-shadow-xs: 0 0 #0000;
+  --inset-shadow-sm: 0 0 #0000;
+  --drop-shadow-xs: 0 0 #0000;
+  --drop-shadow-sm: 0 0 #0000;
+  --drop-shadow-md: 0 0 #0000;
+  --drop-shadow-lg: 0 0 #0000;
+  --drop-shadow-xl: 0 0 #0000;
+  --drop-shadow-2xl: 0 0 #0000;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

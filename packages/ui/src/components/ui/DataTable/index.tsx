@@ -369,7 +369,7 @@ export function DataTable<TData>({
       <div className={cn(fill ? 'flex min-h-0 flex-1 flex-col' : 'overflow-hidden')}>
         <Table containerClassName={fill ? 'min-h-0 flex-1 overflow-auto' : undefined}>
           {/* Collapsed table borders stay behind when a sticky row moves, so the header draws its rule as a shadow. */}
-          <TableHeader className="sticky top-0 z-10 [&_th]:bg-muted [&_th]:shadow-[inset_0_-1px_0_var(--color-border)] [&_tr]:border-b-0">
+          <TableHeader className="sticky top-0 z-10 [&_th]:bg-muted [&_th]: [&_tr]:border-b-0">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
